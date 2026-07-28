@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -168,7 +169,9 @@ export default function Home() {
               transition={{ delay: index * 0.07, duration: 0.6 }}
             >
               <div className="product-image-wrap">
-                <img src={product.image} alt={product.name} className="product-image" />
+                <Link href="/produit/parure-nuage" aria-label={`Voir ${product.name}`}>
+                  <img src={product.image} alt={product.name} className="product-image" />
+                </Link>
                 <button
                   className={`favorite ${favorites.includes(index) ? "active" : ""}`}
                   aria-label={favorites.includes(index) ? "Retirer des favoris" : "Ajouter aux favoris"}
@@ -182,7 +185,7 @@ export default function Home() {
               </div>
               <div className="product-info">
                 <div>
-                  <h3>{product.name}</h3>
+                  <h3><Link href="/produit/parure-nuage">{product.name}</Link></h3>
                   <p>{product.detail}</p>
                 </div>
                 <span>{product.price}</span>
@@ -250,6 +253,8 @@ export default function Home() {
       </section>
 
       <footer>
+        <div className="footer-orbit" aria-hidden="true">K</div>
+        <p className="footer-manifesto">Dormir mieux.<br/><em>Habiter beau.</em></p>
         <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
         <div className="footer-grid">
           <div><h4>Collections</h4><a href="#">Chambre</a><a href="#">Bain</a><a href="#">Maison</a><a href="#">Nouveautés</a></div>
