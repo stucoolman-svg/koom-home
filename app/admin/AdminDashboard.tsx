@@ -1,0 +1,182 @@
+"use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowDownToLine, ArrowRight, BadgePercent, CalendarDays, Check, ChevronRight,
+  CircleDollarSign, Copy, CreditCard, Eye, EyeOff, Gift, Home, LayoutDashboard,
+  Menu, Package, Plus, Search, ShoppingBag, Sparkles, Tag, TicketPercent, Truck,
+  Users, X,
+} from "lucide-react";
+import { catalog, money } from "../catalog";
+
+type Order = { id:string; customer:string; email:string; address:string; items:string; total:number; status:string; deliveryDate:string|null; createdAt:string };
+type Promotion = { id:number; name:string; scope:string; target:string; value:number; active:boolean; startsAt:string; endsAt:string };
+type GiftCard = { id:number; code:string; amount:number; balance:number; recipient:string; email:string; status:string; createdAt:string };
+type ProductSetting = { slug:string; stock:number; visible:boolean; priceOverride:number|null };
+type Data = { orders:Order[]; promotions:Promotion[]; giftCards:GiftCard[]; productSettings:ProductSetting[] };
+
+const tabs = [
+  { id:"overview", label:"Vue d’ensemble", icon:LayoutDashboard },
+  { id:"orders", label:"Commandes", icon:ShoppingBag },
+  { id:"products", label:"Produits", icon:Package },
+  { id:"promotions", label:"Promotions", icon:BadgePercent },
+  { id:"giftcards", label:"Cartes cadeaux", icon:Gift },
+];
+const statuses = ["Nouvelle", "En traitement", "Prête à expédier", "Expédiée", "Livrée"];
+const today = new Date().toISOString().slice(0,10);
+const inOneMonth = new Date(Date.now() + 30 * 86400000).toISOString().slice(0,10);
+
+export default function AdminDashboard({ adminName }: { adminName:string }) {
+  const [active, setActive] = useState("overview");
+  const [data, setData] = useState<Data | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [modal, setModal] = useState<"promotion"|"giftCard"|null>(null);
+  const [toast, setToast] = useState("");
+
+  const load = () => fetch("/api/admin").then((r) => {
+    if (!r.ok) throw new Error("Impossible de charger l’espace administrateur.");
+    return r.json();
+  }).then(setData).catch((error) => setToast(error.message));
+
+  useEffect(load, []);
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(""), 3200);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  const api = async (method:string, body?:unknown, url="/api/admin") => {
+    const response = await fetch(url, { method, headers:{"Content-Type":"application/json"}, body:body ? JSON.stringify(body) : undefined });
+    if (!response.ok) throw new Error("La modification n’a pas pu être enregistrée.");
+    await load();
+  };
+
+  const orders = useMemo(() => (data?.orders ?? []).filter((order) =>
+    `${order.id} ${order.customer} ${order.email}`.toLowerCase().includes(query.toLowerCase())), [data, query]);
+  const revenue = data?.orders.reduce((sum, order) => sum + order.total, 0) ?? 0;
+  const pending = data?.orders.filter((order) => !["Expédiée","Livrée"].includes(order.status)).length ?? 0;
+
+  const updateOrder = async (order:Order, patch:Partial<Order>) => {
+    const updated = { ...order, ...patch };
+    await api("PATCH", { entity:"order", id:order.id, status:updated.status, deliveryDate:updated.deliveryDate });
+    setSelectedOrder(updated);
+    setToast("Commande mise à jour — le suivi client est prêt.");
+  };
+
+  const downloadCsv = (rows:Order[], name:string) => {
+    const esc = (value:unknown) => `"${String(value ?? "").replaceAll('"','""')}"`;
+    const csv = [
+      ["Commande","Client","E-mail","Adresse","Statut","Date de livraison","Articles","Total"].map(esc).join(";"),
+      ...rows.map((order) => [order.id,order.customer,order.email,order.address,order.status,order.deliveryDate ?? "À définir",order.items,money(order.total)].map(esc).join(";")),
+    ].join("\n");
+    const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type:"text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = name; link.click(); URL.revokeObjectURL(url);
+    setToast("Le fichier de livraison a été téléchargé.");
+  };
+
+  const copyClientMessage = async (order:Order) => {
+    const text = `Bonjour ${order.customer.split(" ")[0]}, votre commande ${order.id} est ${order.status.toLowerCase()}${order.deliveryDate ? `. Livraison estimée le ${new Date(order.deliveryDate).toLocaleDateString("fr-BE")}` : ""}. L’équipe Koom Home.`;
+    await navigator.clipboard.writeText(text);
+    setToast("Message client copié.");
+  };
+
+  if (!data) return <div className="admin-loading"><span>KOOM HOME</span><i/><p>Préparation de votre espace de travail…</p></div>;
+
+  return (
+    <main className="admin-page">
+      <aside className={`admin-sidebar ${menuOpen ? "open" : ""}`}>
+        <div className="admin-brand"><Link href="/">KOOM <span>HOME</span></Link><small>Administration</small></div>
+        <button className="admin-mobile-close" onClick={() => setMenuOpen(false)} aria-label="Fermer"><X/></button>
+        <nav>{tabs.map(({id,label,icon:Icon}) => <button key={id} className={active === id ? "active" : ""} onClick={() => { setActive(id); setMenuOpen(false); }}><Icon size={17}/><span>{label}</span>{id === "orders" && pending > 0 && <i>{pending}</i>}</button>)}</nav>
+        <div className="admin-sidebar-bottom">
+          <Link href="/"><Home size={16}/> Voir la boutique</Link>
+          <p><span>{adminName.slice(0,1).toUpperCase()}</span><i><strong>{adminName}</strong><small>Administrateur</small></i></p>
+        </div>
+      </aside>
+
+      <section className="admin-workspace">
+        <header className="admin-topbar">
+          <button className="admin-menu" onClick={() => setMenuOpen(true)} aria-label="Menu"><Menu/></button>
+          <div><p>{new Date().toLocaleDateString("fr-BE",{weekday:"long",day:"numeric",month:"long"})}</p><h1>{tabs.find((tab) => tab.id === active)?.label}</h1></div>
+          <div className="admin-top-actions">
+            <label><Search size={16}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Commande, client…"/></label>
+            <button onClick={() => setModal("promotion")}><Plus size={16}/> <span>Nouvelle action</span></button>
+          </div>
+        </header>
+
+        {active === "overview" && <Overview data={data} revenue={revenue} pending={pending} setActive={setActive} selectOrder={setSelectedOrder} download={() => downloadCsv(data.orders,"livraisons-koom-home.csv")}/>}
+        {active === "orders" && <Orders orders={orders} selectOrder={setSelectedOrder} download={() => downloadCsv(orders,"livraisons-koom-home.csv")}/>}
+        {active === "products" && <Products settings={data.productSettings} save={async (setting) => { await api("PATCH",{entity:"product",...setting}); setToast("Produit enregistré."); }}/>}
+        {active === "promotions" && <Promotions items={data.promotions} create={() => setModal("promotion")} toggle={async (item) => { await api("PATCH",{entity:"promotion",id:item.id,active:!item.active}); }} remove={async (id) => { await api("DELETE",undefined,`/api/admin?entity=promotion&id=${id}`); }}/>}
+        {active === "giftcards" && <GiftCards items={data.giftCards} create={() => setModal("giftCard")} toggle={async (item) => { await api("PATCH",{entity:"giftCard",id:item.id,status:item.status === "Active" ? "Suspendue" : "Active"}); }}/>}
+      </section>
+
+      {selectedOrder && <OrderPanel order={selectedOrder} close={() => setSelectedOrder(null)} update={updateOrder} download={() => downloadCsv([selectedOrder],`livraison-${selectedOrder.id}.csv`)} copy={() => copyClientMessage(selectedOrder)}/>}
+      {modal === "promotion" && <PromotionModal close={() => setModal(null)} submit={async (payload) => { await api("POST",{entity:"promotion",...payload}); setModal(null); setActive("promotions"); setToast("Promotion créée."); }}/>}
+      {modal === "giftCard" && <GiftCardModal close={() => setModal(null)} submit={async (payload) => { await api("POST",{entity:"giftCard",...payload}); setModal(null); setActive("giftcards"); setToast("Carte cadeau créée."); }}/>}
+      {menuOpen && <button className="admin-overlay" onClick={() => setMenuOpen(false)} aria-label="Fermer le menu"/>}
+      {toast && <div className="admin-toast"><Check size={16}/>{toast}</div>}
+    </main>
+  );
+}
+
+function Overview({data,revenue,pending,setActive,selectOrder,download}:{data:Data;revenue:number;pending:number;setActive:(tab:string)=>void;selectOrder:(order:Order)=>void;download:()=>void}) {
+  const stats = [
+    {label:"Chiffre d’affaires",value:money(revenue),note:"+12,4 % ce mois",icon:CircleDollarSign},
+    {label:"À préparer",value:String(pending).padStart(2,"0"),note:"commandes actives",icon:Package},
+    {label:"Clients",value:"184",note:"+18 ce mois",icon:Users},
+    {label:"Cartes actives",value:String(data.giftCards.filter((g)=>g.status==="Active").length).padStart(2,"0"),note:`${money(data.giftCards.reduce((s,g)=>s+g.balance,0))} disponible`,icon:CreditCard},
+  ];
+  return <div className="admin-content">
+    <section className="admin-welcome"><div><p className="eyebrow dark">Le point du jour</p><h2>Bonjour.<br/><em>Tout est sous contrôle.</em></h2><span>{pending} commandes demandent votre attention aujourd’hui.</span></div><div className="admin-welcome-actions"><button onClick={()=>setActive("orders")}><Package/>Traiter les commandes<ArrowRight/></button><button onClick={download}><ArrowDownToLine/>Exporter les livraisons</button></div></section>
+    <div className="admin-stats">{stats.map(({label,value,note,icon:Icon},i)=><article key={label} className={`stat-${i}`}><Icon/><p>{label}</p><strong>{value}</strong><span>{note}</span></article>)}</div>
+    <div className="admin-dashboard-grid">
+      <section className="admin-block"><BlockHead eyebrow="À traiter maintenant" title="Commandes récentes" action="Tout voir" onClick={()=>setActive("orders")}/><div className="compact-orders">{data.orders.slice(0,4).map(order=><button key={order.id} onClick={()=>selectOrder(order)}><Status status={order.status}/><span><strong>{order.customer}</strong><small>{order.id} · {order.items}</small></span><b>{money(order.total)}</b><ChevronRight/></button>)}</div></section>
+      <section className="admin-block admin-agenda"><BlockHead eyebrow="Expéditions" title="Les prochains départs"/><div>{data.orders.filter(o=>o.deliveryDate).slice(0,3).map(order=><article key={order.id}><span>{new Date(order.deliveryDate!).toLocaleDateString("fr-BE",{day:"2-digit",month:"short"})}</span><p><strong>{order.customer}</strong><small>{order.id} · {order.status}</small></p><Truck size={18}/></article>)}</div></section>
+    </div>
+  </div>;
+}
+
+function Orders({orders,selectOrder,download}:{orders:Order[];selectOrder:(order:Order)=>void;download:()=>void}) {
+  return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Du paiement à la porte</p><h2>Suivre chaque commande.</h2></div><button onClick={download}><ArrowDownToLine size={16}/>Exporter les livraisons</button></div><div className="orders-table"><div className="orders-head"><span>Commande</span><span>Client</span><span>Articles</span><span>Livraison</span><span>Statut</span><span>Total</span><i/></div>{orders.map(order=><button className="order-row-admin" key={order.id} onClick={()=>selectOrder(order)}><span><strong>{order.id}</strong><small>{new Date(order.createdAt).toLocaleDateString("fr-BE")}</small></span><span><strong>{order.customer}</strong><small>{order.email}</small></span><span>{order.items}</span><span>{order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString("fr-BE") : "À définir"}</span><Status status={order.status}/><b>{money(order.total)}</b><ChevronRight size={17}/></button>)}</div></div>;
+}
+
+function Products({settings,save}:{settings:ProductSetting[];save:(setting:ProductSetting)=>Promise<void>}) {
+  return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Catalogue</p><h2>Produits & disponibilité.</h2></div><span>{catalog.length} références</span></div><div className="admin-product-grid">{catalog.map(product=>{const setting=settings.find(s=>s.slug===product.slug) ?? {slug:product.slug,stock:0,visible:true,priceOverride:null};return <ProductAdminCard key={product.slug} product={product} initial={setting} save={save}/>})}</div></div>;
+}
+
+function ProductAdminCard({product,initial,save}:{product:(typeof catalog)[number];initial:ProductSetting;save:(setting:ProductSetting)=>Promise<void>}) {
+  const [setting,setSetting]=useState(initial); const [editing,setEditing]=useState(false);
+  return <article className="admin-product-card"><div><img src={product.images[0]} alt=""/><span>{product.category}</span></div><section><h3>{product.name}</h3><p>{money(setting.priceOverride ?? product.salePrice ?? product.price)}</p><div className="stock-line"><i className={setting.stock<10?"low":""}/><span>{setting.stock} en stock</span></div>{editing&&<div className="product-edit"><label>Stock<input type="number" value={setting.stock} onChange={e=>setSetting({...setting,stock:Number(e.target.value)})}/></label><label>Prix personnalisé<input type="number" step=".01" placeholder={String(product.price)} value={setting.priceOverride??""} onChange={e=>setSetting({...setting,priceOverride:e.target.value?Number(e.target.value):null})}/></label></div>}<footer><button onClick={()=>setSetting({...setting,visible:!setting.visible})}>{setting.visible?<><Eye size={15}/>Visible</>:<><EyeOff size={15}/>Masqué</>}</button><button onClick={async()=>{if(editing)await save(setting);setEditing(!editing)}}>{editing?"Enregistrer":"Modifier"}</button></footer></section></article>;
+}
+
+function Promotions({items,create,toggle,remove}:{items:Promotion[];create:()=>void;toggle:(item:Promotion)=>void;remove:(id:number)=>void}) {
+  return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Prix & campagnes</p><h2>Promotions intelligentes.</h2></div><button onClick={create}><Plus size={16}/>Créer une promotion</button></div><div className="promotion-intro"><TicketPercent/><div><strong>Une règle, tous les bons produits.</strong><p>Appliquez une remise à un article, une catégorie complète ou un groupe personnalisé.</p></div></div><div className="promotion-list">{items.length===0&&<Empty title="Aucune promotion active" text="Créez votre première campagne en quelques secondes." action={create}/>} {items.map(item=><article key={item.id}><span><BadgePercent/></span><div><p>{item.scope} · {item.target}</p><h3>{item.name}</h3><small>Du {new Date(item.startsAt).toLocaleDateString("fr-BE")} au {new Date(item.endsAt).toLocaleDateString("fr-BE")}</small></div><strong>−{item.value}%</strong><button className={item.active?"active":""} onClick={()=>toggle(item)}><i/>{item.active?"Active":"En pause"}</button><button onClick={()=>remove(item.id)}><X size={16}/></button></article>)}</div></div>;
+}
+
+function GiftCards({items,create,toggle}:{items:GiftCard[];create:()=>void;toggle:(item:GiftCard)=>void}) {
+  return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Plaisir d’offrir</p><h2>Cartes cadeaux.</h2></div><button onClick={create}><Plus size={16}/>Créer une carte</button></div><div className="gift-admin-stats"><article><Gift/><span><small>Valeur créée</small><strong>{money(items.reduce((s,g)=>s+g.amount,0))}</strong></span></article><article><CreditCard/><span><small>Solde disponible</small><strong>{money(items.reduce((s,g)=>s+g.balance,0))}</strong></span></article></div><div className="gift-admin-grid">{items.length===0&&<Empty title="Aucune carte créée" text="Créez une carte cadeau personnalisée." action={create}/>} {items.map(item=><article key={item.id} className={item.status!=="Active"?"disabled":""}><div className="mini-gift-card"><span>KOOM HOME</span><strong>{money(item.amount)}</strong><small>{item.code}</small></div><section><p>{item.recipient}</p><small>{item.email}</small><div><span>Solde <strong>{money(item.balance)}</strong></span><button onClick={()=>navigator.clipboard.writeText(item.code)}><Copy size={14}/>Copier</button><button onClick={()=>toggle(item)}>{item.status}</button></div></section></article>)}</div></div>;
+}
+
+function OrderPanel({order,close,update,download,copy}:{order:Order;close:()=>void;update:(order:Order,patch:Partial<Order>)=>void;download:()=>void;copy:()=>void}) {
+  const [status,setStatus]=useState(order.status); const [date,setDate]=useState(order.deliveryDate??"");
+  return <><button className="admin-panel-overlay" onClick={close}/><aside className="order-panel"><header><div><p className="eyebrow dark">Commande</p><h2>{order.id}</h2></div><button onClick={close}><X/></button></header><div className="order-customer"><span>{order.customer.slice(0,1)}</span><div><h3>{order.customer}</h3><p>{order.email}</p></div></div><section><label>Statut visible par le client<select value={status} onChange={e=>setStatus(e.target.value)}>{statuses.map(item=><option key={item}>{item}</option>)}</select></label><label>Date de livraison estimée<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><button className="order-save" onClick={()=>update(order,{status,deliveryDate:date||null})}><Check/>Enregistrer et actualiser le suivi</button></section><div className="order-panel-lines"><p><span>Articles</span><strong>{order.items}</strong></p><p><span>Adresse</span><strong>{order.address}</strong></p><p><span>Total</span><strong>{money(order.total)}</strong></p></div><div className="order-tools"><button onClick={copy}><Copy/>Copier le message client</button><button onClick={download}><ArrowDownToLine/>Télécharger la livraison</button></div><div className="order-timeline">{statuses.map((item,index)=><div key={item} className={index<=statuses.indexOf(status)?"done":""}><i>{index<statuses.indexOf(status)?<Check/>:index+1}</i><span>{item}</span></div>)}</div></aside></>;
+}
+
+function PromotionModal({close,submit}:{close:()=>void;submit:(payload:Record<string,string|number>)=>void}) {
+  const [scope,setScope]=useState("Catégorie");
+  return <Modal title="Créer une promotion" eyebrow="Nouvelle campagne" close={close}><form onSubmit={(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const f=new FormData(e.currentTarget);submit({name:String(f.get("name")),scope,target:String(f.get("target")),value:Number(f.get("value")),startsAt:String(f.get("startsAt")),endsAt:String(f.get("endsAt"))})}}><label>Nom de la campagne<input name="name" required placeholder="Douceur d’été"/></label><label>Appliquer à<select value={scope} onChange={e=>setScope(e.target.value)}><option>Produit</option><option>Catégorie</option><option>Groupe de produits</option></select></label><label>Cible<select name="target">{scope==="Produit"?catalog.map(p=><option key={p.slug}>{p.name}</option>):scope==="Catégorie"?["Chambre","Chambre enfant","Salle de bain","Salon"].map(x=><option key={x}>{x}</option>):<><option>Toutes les housses</option><option>Tous les coussins</option><option>Nouveautés</option></>}</select></label><div className="modal-fields"><label>Remise (%)<input name="value" type="number" min="1" max="90" defaultValue="15" required/></label><label>Début<input name="startsAt" type="date" defaultValue={today} required/></label><label>Fin<input name="endsAt" type="date" defaultValue={inOneMonth} required/></label></div><button className="modal-submit"><Sparkles/>Activer la promotion</button></form></Modal>;
+}
+
+function GiftCardModal({close,submit}:{close:()=>void;submit:(payload:Record<string,string|number>)=>void}) {
+  return <Modal title="Créer une carte cadeau" eyebrow="Un cadeau sur mesure" close={close}><form onSubmit={(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const f=new FormData(e.currentTarget);submit({recipient:String(f.get("recipient")),email:String(f.get("email")),amount:Number(f.get("amount"))})}}><label>Nom du bénéficiaire<input name="recipient" required placeholder="Camille"/></label><label>Adresse e-mail<input name="email" type="email" required placeholder="camille@exemple.be"/></label><label>Montant<input name="amount" type="number" min="10" step="5" required defaultValue="75"/></label><div className="gift-modal-preview"><span>KOOM HOME</span><p>Pour les maisons<br/>que l’on aime.</p><Gift/></div><button className="modal-submit"><Gift/>Créer et envoyer la carte</button></form></Modal>;
+}
+
+function Modal({title,eyebrow,close,children}:{title:string;eyebrow:string;close:()=>void;children:React.ReactNode}) { return <><button className="admin-panel-overlay" onClick={close}/><aside className="admin-modal"><header><div><p className="eyebrow dark">{eyebrow}</p><h2>{title}</h2></div><button onClick={close}><X/></button></header>{children}</aside></>; }
+function Status({status}:{status:string}) { return <span className={`order-status status-${status.toLowerCase().replaceAll(" ","-").replaceAll("é","e")}`}><i/>{status}</span>; }
+function BlockHead({eyebrow,title,action,onClick}:{eyebrow:string;title:string;action?:string;onClick?:()=>void}) { return <header className="block-head"><div><p>{eyebrow}</p><h3>{title}</h3></div>{action&&<button onClick={onClick}>{action}<ArrowRight/></button>}</header>; }
+function Empty({title,text,action}:{title:string;text:string;action:()=>void}) { return <div className="admin-empty"><Tag/><h3>{title}</h3><p>{text}</p><button onClick={action}>Commencer</button></div>; }
