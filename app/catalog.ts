@@ -350,6 +350,15 @@ const completedAiGalleries: Record<string, string[]> = {
   "housse-de-couette-motif-nuit-etoilee-bleu-reve": [1, 2, 3, 4].map(
     (number) => `/editorial-products/housse-de-couette-motif-nuit-etoilee-bleu-reve/0${number}.png`,
   ),
+  "housse-de-couette-motif-roses-rayures-elegantes": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-de-couette-motif-roses-rayures-elegantes/0${number}.png`,
+  ),
+  "housse-de-couette-motif-coeurs-passion-coloree": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-de-couette-motif-coeurs-passion-coloree/0${number}.png`,
+  ),
+  "housse-de-couette-motif-fleurs-ciel-doux": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-de-couette-motif-fleurs-ciel-doux/0${number}.png`,
+  ),
 };
 
 for (const product of catalog) {
