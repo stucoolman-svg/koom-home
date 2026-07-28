@@ -18,7 +18,7 @@ export const catalog: Product[] = [
     price: 39.95,
     salePrice: 31.96,
     sizes: ["140 × 200 cm"],
-    images: [1, 2, 3, 4].map((n) => `/products/housse-harmonie/0${n}.jpg`),
+    images: ["/editorial-housse-harmonie-v2.png", ...[1, 2, 3, 4].map((n) => `/products/housse-harmonie/0${n}.jpg`)],
   },
   {
     name: "Motif Harmonie Azur",
@@ -38,7 +38,7 @@ export const catalog: Product[] = [
     price: 75,
     salePrice: 64.95,
     sizes: ["160 × 200 cm", "180 × 200 cm"],
-    images: [1, 2, 3].map((n) => `/products/housse-motif-harmonie-florale-rose/0${n}.jpg`),
+    images: ["/koom-hero-florale-v2.png", ...[1, 2, 3].map((n) => `/products/housse-motif-harmonie-florale-rose/0${n}.jpg`)],
   },
   {
     name: "Élégance Bleutée",
@@ -48,7 +48,7 @@ export const catalog: Product[] = [
     price: 39.95,
     salePrice: 31.96,
     sizes: ["140 × 200 cm"],
-    images: [1, 2, 3, 4].map((n) => `/products/housse-motif-elegance-bleutee/0${n}.jpg`),
+    images: ["/editorial-elegance-bleutee-v2.png", ...[1, 2, 3, 4].map((n) => `/products/housse-motif-elegance-bleutee/0${n}.jpg`)],
   },
   {
     name: "Serviette de bain coton éponge",
@@ -66,7 +66,7 @@ export const catalog: Product[] = [
     detail: "Coton tissé · 30 × 50 cm",
     price: 7.95,
     sizes: ["30 × 50 cm"],
-    images: [1, 2].map((n) => `/products/coussin-rectangulaire-losanges-bleu-pompons/0${n}.jpg`),
+    images: ["/editorial-coussin-losanges-bleu-v2.png", ...[1, 2].map((n) => `/products/coussin-rectangulaire-losanges-bleu-pompons/0${n}.jpg`)],
   },
   {
     name: "Coussin tissé losanges bleu",
@@ -75,7 +75,7 @@ export const catalog: Product[] = [
     detail: "Coton tissé · 45 × 45 cm",
     price: 6.95,
     sizes: ["45 × 45 cm"],
-    images: [1, 2].map((n) => `/products/coussin-tisse-losanges-bleu/0${n}.jpg`),
+    images: ["/editorial-coussin-tisse-bleu-v2.png", ...[1, 2].map((n) => `/products/coussin-tisse-losanges-bleu/0${n}.jpg`)],
   },
   {
     name: "Coussin ethnique noir & jaune",
@@ -84,7 +84,7 @@ export const catalog: Product[] = [
     detail: "Coton à pompons · 45 × 45 cm",
     price: 6.95,
     sizes: ["45 × 45 cm"],
-    images: [1, 2].map((n) => `/products/coussin-ethnique-noir-jaune-pompons/0${n}.jpg`),
+    images: ["/editorial-coussin-ethnique-v2.png", ...[1, 2].map((n) => `/products/coussin-ethnique-noir-jaune-pompons/0${n}.jpg`)],
   },
   {
     name: "Coussin rayé camel à pompons",
@@ -93,7 +93,7 @@ export const catalog: Product[] = [
     detail: "Coton tissé · 30 × 50 cm",
     price: 7.95,
     sizes: ["30 × 50 cm"],
-    images: [1, 2].map((n) => `/products/coussin-rectangulaire-raye-camel-pompons/0${n}.jpg`),
+    images: ["/editorial-coussin-camel-v2.png", ...[1, 2].map((n) => `/products/coussin-rectangulaire-raye-camel-pompons/0${n}.jpg`)],
   },
   {
     name: "Coussin texturé beige & ocre",
@@ -102,7 +102,7 @@ export const catalog: Product[] = [
     detail: "Coton texturé · 30 × 50 cm",
     price: 7.95,
     sizes: ["30 × 50 cm"],
-    images: [1, 2].map((n) => `/products/coussin-texture-beige-ocre/0${n}.jpg`),
+    images: ["/editorial-coussin-beige-ocre-v2.png", ...[1, 2].map((n) => `/products/coussin-texture-beige-ocre/0${n}.jpg`)],
   },
   {
     name: "Coussin rayé noir & terracotta",
@@ -111,7 +111,7 @@ export const catalog: Product[] = [
     detail: "Coton texturé · 30 × 50 cm",
     price: 7.95,
     sizes: ["30 × 50 cm"],
-    images: [1, 2].map((n) => `/products/coussin-texture-raye-noir-terracotta/0${n}.jpg`),
+    images: ["/editorial-coussin-noir-terracotta-v2.png", ...[1, 2].map((n) => `/products/coussin-texture-raye-noir-terracotta/0${n}.jpg`)],
   },
   {
     name: "Coussin tufté multicolore",
