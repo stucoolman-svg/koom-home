@@ -74,9 +74,9 @@ export default function Home() {
         </button>
         <nav className="main-nav" aria-label="Navigation principale">
           <a href="#nouveautes">Nouveautés</a>
-          <a href="#collection">Chambre</a>
-          <a href="#collection">Bain</a>
-          <a href="#maison">Maison</a>
+          <Link href="/collections?categorie=Chambre">Chambre</Link>
+          <Link href="/collections?categorie=Salle%20de%20bain">Bain</Link>
+          <Link href="/collections?categorie=Salon">Salon</Link>
           <Link href="/carte-cadeau" className="gift-nav">Carte cadeau <span>✦</span></Link>
         </nav>
         <a href="#" className="brand" aria-label="Koom Home, accueil">
@@ -251,7 +251,7 @@ export default function Home() {
         <p className="footer-manifesto">On est bien,<br/><em>quand on est chez soi.</em></p>
         <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
         <div className="footer-grid">
-          <div><h4>Collections</h4><a href="#">Chambre</a><a href="#">Bain</a><a href="#">Maison</a><a href="#">Nouveautés</a></div>
+          <div><h4>Collections</h4><Link href="/collections?categorie=Chambre">Chambre</Link><Link href="/collections?categorie=Salle%20de%20bain">Bain</Link><Link href="/collections?categorie=Salon">Salon</Link><a href="#nouveautes">Nouveautés</a></div>
           <div><h4>Aide</h4><a href="#">Livraison & retours</a><a href="#">Guide des tailles</a><a href="#">Entretien</a><a href="#">Nous contacter</a></div>
           <div><h4>À propos</h4><Link href="/a-propos">Notre histoire</Link><a href="#">Nos matières</a><a href="#">Journal</a><Link href="/contact">Nous contacter</Link></div>
           <div><h4>Nous suivre</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
@@ -271,9 +271,11 @@ export default function Home() {
           <motion.aside className="drawer menu-drawer" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ ease: [0.22, 1, 0.36, 1] }}>
             <button className="close" onClick={() => setMenuOpen(false)} aria-label="Fermer"><X /></button>
             <a href="#nouveautes" onClick={() => setMenuOpen(false)}>Nouveautés</a>
-            <a href="#collection" onClick={() => setMenuOpen(false)}>Chambre</a>
-            <a href="#collection" onClick={() => setMenuOpen(false)}>Bain</a>
-            <a href="#maison" onClick={() => setMenuOpen(false)}>Maison</a>
+            <Link href="/collections?categorie=Chambre" onClick={() => setMenuOpen(false)}>Chambre</Link>
+            <Link href="/collections?categorie=Salle%20de%20bain" onClick={() => setMenuOpen(false)}>Bain</Link>
+            <Link href="/collections?categorie=Salon" onClick={() => setMenuOpen(false)}>Salon</Link>
+            <Link href="/carte-cadeau" onClick={() => setMenuOpen(false)}>Carte cadeau</Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)}>Nous contacter</Link>
             <div className="drawer-foot">Koom Home · Bruxelles</div>
           </motion.aside>
         )}

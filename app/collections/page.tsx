@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -16,6 +16,9 @@ export default function CollectionsPage() {
   const [search, setSearch] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  useEffect(() => {
+    setFilter(initial && filters.includes(initial) ? initial : "Tout");
+  }, [initial]);
   const filtered = useMemo(() => catalog.filter((product) => {
     const categoryMatch = filter === "Tout" || product.category === filter || (filter === "Chambre" && product.category === "Chambre enfant");
     const searchMatch = product.name.toLowerCase().includes(search.toLowerCase());
