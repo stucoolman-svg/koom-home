@@ -23,17 +23,17 @@ const categories = [
   {
     title: "La chambre",
     eyebrow: "Votre meilleur endroit",
-    image: "/products/housse-motif-harmonie-azur/02.jpg",
+    image: "/editorial-harmonie-azur-v2.png",
   },
   {
     title: "Le bain",
     eyebrow: "Le doux après l’eau",
-    image: "/products/serviette-de-bain-coton-eponge/02.jpg",
+    image: "/editorial-bain-v2.png",
   },
   {
     title: "Le salon",
     eyebrow: "Un détail change tout",
-    image: "/products/coussin-tufte-multicolore-pompons/01.jpg",
+    image: "/editorial-salon-v2.png",
   },
 ];
 
@@ -146,11 +146,12 @@ export default function Home() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: index * 0.07, duration: 0.6 }}
             >
-              <div className="product-image-wrap">
+              <div className={`product-image-wrap product-tone-${product.category === "Salle de bain" ? "bain" : product.category === "Salon" ? "salon" : "chambre"}`}>
                 <Link href={`/produit/${product.slug}`} aria-label={`Voir ${product.name}`}>
                   <img src={product.images[0]} alt={product.name} className="product-image product-image-primary" />
                   <img src={product.images[1] ?? product.images[0]} alt="" className="product-image product-image-hover" />
                 </Link>
+                <span className="product-room">{product.category === "Salle de bain" ? "Le bain" : product.category === "Salon" ? "Le salon" : "La chambre"}</span>
                 {product.salePrice && <span className="sale-badge">Prix doux</span>}
                 <button
                   className={`favorite ${favorites.includes(index) ? "active" : ""}`}
@@ -190,11 +191,11 @@ export default function Home() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="eyebrow dark">Une chambre, une humeur</p>
-          <h2>Le motif qui change toute la pièce.</h2>
+          <p className="eyebrow dark">Harmonie Azur, en situation</p>
+          <h2>Une parure.<br /><em>Et la chambre respire.</em></h2>
           <p>
-            Harmonie Azur apporte juste ce qu’il faut de couleur pour réveiller la chambre sans la surcharger.
-            Une parure fraîche, douce et facile à associer — celle qu’on remarque, puis qu’on garde longtemps.
+            Son bleu frais apaise au premier regard, ses lignes claires agrandissent l’espace.
+            Harmonie Azur ne décore pas simplement le lit : elle donne le ton à toute la pièce.
           </p>
           <Link className="text-link" href="/produit/housse-motif-harmonie-azur">Voir Harmonie Azur <ArrowRight size={16} /></Link>
         </motion.div>

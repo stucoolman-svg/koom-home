@@ -12,7 +12,7 @@ export default function AboutPage() {
       </header>
 
       <section className="about-hero">
-        <div className="about-hero-image"><img src="/products/housse-motif-harmonie-florale-rose/02.jpg" alt="Textile Koom Home"/></div>
+        <div className="about-hero-image"><img src="/koom-hero-florale-v2.png" alt="La parure florale Koom Home dans une chambre lumineuse"/></div>
         <div className="about-hero-copy"><p className="eyebrow dark">Notre histoire</p><h1>La maison<br/>comme <em>œuvre de vie.</em></h1><p>Koom Home est née à Bruxelles d’une conviction simple : votre chambre mérite la même attention qu’un artisan porte à son œuvre.</p><span>Bruxelles · depuis 2025</span></div>
       </section>
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
 
       <section className="about-editorial">
         <div className="about-editorial-copy"><p className="eyebrow dark">Notre manière de faire</p><h2>Choisir avec<br/><em>sensibilité.</em></h2><p>Nous ne cherchons pas à remplir la maison. Nous cherchons les pièces justes : celles que l’on remarque, que l’on touche et que l’on garde.</p><Link href="/collections" className="text-link">Découvrir la collection <ArrowRight size={16}/></Link></div>
-        <div className="about-image-stack"><img src="/products/housse-motif-harmonie-azur/03.jpg" alt="Collection Koom Home"/><img src="/products/coussin-texture-beige-ocre/02.jpg" alt="Détail textile Koom Home"/></div>
+        <div className="about-image-stack"><img src="/editorial-harmonie-azur-v2.png" alt="La collection chambre Koom Home"/><img src="/editorial-salon-v2.png" alt="Le coussin tufté Koom Home dans un salon chaleureux"/></div>
       </section>
 
       <section className="about-showroom"><div><p className="eyebrow">Où nous trouver</p><h2>Notre showroom,<br/><em>à Molenbeek.</em></h2><p>Rue Henri de Saegher 1a<br/>1080 Molenbeek-Saint-Jean, Belgique</p><Link href="/contact">Préparer votre visite <ArrowRight size={16}/></Link></div><span>KOOM<br/>HOME</span></section>

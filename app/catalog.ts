@@ -28,7 +28,7 @@ export const catalog: Product[] = [
     price: 75,
     salePrice: 64.95,
     sizes: ["160 × 200 cm", "180 × 200 cm"],
-    images: [1, 2, 3, 4].map((n) => `/products/housse-motif-harmonie-azur/0${n}.jpg`),
+    images: ["/editorial-harmonie-azur-v2.png", ...[1, 2, 3, 4].map((n) => `/products/housse-motif-harmonie-azur/0${n}.jpg`)],
   },
   {
     name: "Motif Harmonie Florale Rose",
@@ -57,7 +57,7 @@ export const catalog: Product[] = [
     detail: "Coton éponge · 70 × 140 cm",
     price: 9.95,
     sizes: ["Blanc", "Gris", "Pêche", "Camel", "Gris clair"],
-    images: [1, 2, 3, 4, 5].map((n) => `/products/serviette-de-bain-coton-eponge/0${n}.jpg`),
+    images: ["/editorial-bain-v2.png", ...[1, 2, 3, 4, 5].map((n) => `/products/serviette-de-bain-coton-eponge/0${n}.jpg`)],
   },
   {
     name: "Coussin rectangulaire losanges bleu",
@@ -120,7 +120,7 @@ export const catalog: Product[] = [
     detail: "Coton tufté à pompons · 30 × 50 cm",
     price: 7.95,
     sizes: ["30 × 50 cm"],
-    images: [1, 2].map((n) => `/products/coussin-tufte-multicolore-pompons/0${n}.jpg`),
+    images: ["/editorial-salon-v2.png", ...[1, 2].map((n) => `/products/coussin-tufte-multicolore-pompons/0${n}.jpg`)],
   },
 ];
 

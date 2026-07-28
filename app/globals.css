@@ -59,12 +59,17 @@ body[data-scrolled="true"] .bag-button span { color: white; background: var(--in
 .section-heading .eyebrow { margin-bottom: 14px; }
 .section-heading h2 { font-size: clamp(40px, 4.5vw, 64px); }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.product-image-wrap { aspect-ratio: .76; position: relative; overflow: hidden; background: #e9e4dc; border-radius: 28px 28px 9px 28px; }
+.product-image-wrap { aspect-ratio: .76; position: relative; overflow: hidden; isolation:isolate; background: #e9e4dc; border-radius: 28px 28px 9px 28px; box-shadow:0 18px 50px rgba(47,37,26,.07); }
+.product-image-wrap::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.08) 48%,rgba(28,20,13,.13)); opacity:.7; }
+.product-tone-chambre { background:#e9e4dc; }
+.product-tone-bain { background:#e5e8e5; }
+.product-tone-salon { background:#e9e0d2; }
 .product-image-wrap > a { display: block; width: 100%; height: 100%; }
-.product-image { height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.75,.25,1), opacity .55s ease; }
+.product-image { height: 100%; object-fit: cover; filter:saturate(.94) contrast(1.025); transition: transform .8s cubic-bezier(.2,.75,.25,1), opacity .55s ease, filter .55s ease; }
 .product-image-hover { position: absolute; inset: 0; opacity: 0; transform: scale(1.025); }
 .product-card:hover .product-image-primary { opacity: 0; transform: scale(1.035); }
-.product-card:hover .product-image-hover { opacity: 1; transform: scale(1); }
+.product-card:hover .product-image-hover { opacity: 1; transform: scale(1); filter:saturate(1) contrast(1.04); }
+.product-room { position:absolute; z-index:3; left:14px; top:14px; padding:9px 13px; border:1px solid rgba(255,255,255,.62); border-radius:999px; background:rgba(250,247,242,.78); backdrop-filter:blur(12px); color:#302a24; font-size:10px; letter-spacing:.11em; text-transform:uppercase; }
 .favorite { position: absolute; right: 13px; top: 13px; width: 38px; height: 38px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(250,249,246,.9); color: var(--ink); cursor: pointer; transition: .25s; }
 .favorite.active { background: var(--brown); color: white; }
 .quick-add { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 14px; background: rgba(250,249,246,.94); color: var(--ink); border: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: uppercase; font-size: 10px; font-weight: 600; letter-spacing: .12em; transform: translateY(calc(100% + 15px)); transition: transform .35s; cursor: pointer; }
@@ -83,7 +88,8 @@ body[data-scrolled="true"] .bag-button span { color: white; background: var(--in
 .catalog-cta p { margin: 0; color: #948b82; font: italic 13px Georgia, serif; }
 
 .story { min-height: 760px; margin: 0 20px; background: #ded6cb; display: grid; grid-template-columns: 57% 43%; border-radius: 54px 54px 16px 54px; overflow: hidden; }
-.story-image { background: url("/products/housse-motif-harmonie-azur/02.jpg") center / cover; }
+.story-image { background: url("/editorial-harmonie-azur-v2.png") center / cover; }
+.story-card h2 em { font-family:var(--serif); font-weight:400; color:var(--terracotta); }
 .story-card { align-self: center; padding: 7vw; }
 .story-card h2 { font-size: clamp(46px, 5vw, 72px); }
 .story-card > p:not(.eyebrow) { max-width: 470px; margin: 32px 0; color: #665e56; font-family: Georgia, serif; line-height: 1.8; }
@@ -93,9 +99,10 @@ body[data-scrolled="true"] .bag-button span { color: white; background: var(--in
 .category-card { min-height: 580px; position: relative; overflow: hidden; color: white; border-radius: 180px 180px 24px 24px; }
 .category-card:nth-child(2) { border-radius: 24px 180px 24px 24px; }
 .category-card:nth-child(3) { border-radius: 180px 24px 24px 24px; }
-.category-card img { height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 1s cubic-bezier(.2,.75,.25,1); }
-.category-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(22,15,10,.55), transparent 62%); }
+.category-card img { height: 100%; object-fit: cover; position: absolute; inset: 0; filter:saturate(.92) contrast(1.03); transition: transform 1s cubic-bezier(.2,.75,.25,1), filter .8s ease; }
+.category-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(22,15,10,.62), rgba(22,15,10,.02) 68%); }
 .category-card:hover img { transform: scale(1.04); }
+.category-card:hover img { filter:saturate(1) contrast(1.05); }
 .category-copy { position: absolute; left: 34px; right: 34px; bottom: 34px; z-index: 1; }
 .category-copy p { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
 .category-copy h3 { margin: 8px 0 21px; font: 400 40px/1 Georgia, serif; }
@@ -165,8 +172,9 @@ footer { padding: 75px 6vw 25px; background: #1f1c19; color: #ddd6cc; position: 
 .detail-menu { display: none; }
 .product-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(420px, .85fr); gap: 18px; padding: 104px 18px 18px; align-items: start; }
 .product-gallery { display: grid; gap: 14px; }
-.gallery-main { height: min(780px, calc(100vh - 122px)); min-height: 620px; position: relative; overflow: hidden; border-radius: 42px 42px 12px 42px; }
-.gallery-main img { height: 100%; object-fit: cover; }
+.gallery-main { height: min(780px, calc(100vh - 122px)); min-height: 620px; position: relative; overflow: hidden; background:linear-gradient(145deg,#eee9e1,#ded6cb); border-radius: 42px 42px 12px 42px; box-shadow:0 26px 70px rgba(43,34,25,.09); }
+.gallery-main::after { content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 0 1px rgba(255,255,255,.34); border-radius:inherit; }
+.gallery-main img { height: 100%; object-fit: cover; filter:saturate(.96) contrast(1.025); }
 .gallery-count { position: absolute; left: 22px; bottom: 20px; padding: 10px 15px; background: rgba(250,249,246,.88); border-radius: 30px; backdrop-filter: blur(12px); font-size: 9px; letter-spacing: .13em; }
 .gallery-pair { display: grid; grid-template-columns: 1fr .55fr 1fr; gap: 14px; }
 .gallery-pair > img, .gallery-pair > button { height: 420px; border: 0; padding: 0; overflow: hidden; background: none; border-radius: 14px 100px 14px 14px; cursor: pointer; }
@@ -276,11 +284,12 @@ footer { padding: 75px 6vw 25px; background: #1f1c19; color: #ddd6cc; position: 
 .catalog-search { min-width: 260px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #797067; }
 .catalog-search input { width: 100%; padding: 10px 0; border: 0; outline: 0; background: transparent; font: 13px Georgia, serif; }
 .catalog-grid { padding: 0 4vw 130px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 18px; }
-.catalog-card-image { aspect-ratio: .82; position: relative; overflow: hidden; border-radius: 100px 100px 18px 18px; background: #e4ddd3; }
+.catalog-card-image { aspect-ratio: .82; position: relative; overflow: hidden; isolation:isolate; border-radius: 100px 100px 18px 18px; background: #e4ddd3; box-shadow:0 20px 56px rgba(45,34,22,.07); }
+.catalog-card-image::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.06) 52%,rgba(31,23,17,.12)); }
 .catalog-card:nth-child(3n+2) .catalog-card-image { border-radius: 18px 18px 100px 100px; }
 .catalog-card:nth-child(3n) .catalog-card-image { border-radius: 100px 18px 18px 18px; }
 .catalog-card-image > a:first-child { display: block; width: 100%; height: 100%; }
-.catalog-card-image img { width: 100%; height: 100%; object-fit: cover; transition: opacity .55s, transform .75s; }
+.catalog-card-image img { width: 100%; height: 100%; object-fit: cover; filter:saturate(.94) contrast(1.025); transition: opacity .55s, transform .75s, filter .55s; }
 .catalog-card-image img.secondary { position: absolute; inset: 0; opacity: 0; transform: scale(1.025); }
 .catalog-card:hover img.primary { opacity: 0; transform: scale(1.025); }
 .catalog-card:hover img.secondary { opacity: 1; transform: scale(1); }
