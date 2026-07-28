@@ -31,6 +31,7 @@ const colors = [
 ];
 
 export default function ProductPage() {
+  const [activeImage, setActiveImage] = useState(0);
   const [size, setSize] = useState("240 × 220 cm");
   const [color, setColor] = useState("Ivoire");
   const [quantity, setQuantity] = useState(1);
@@ -54,9 +55,10 @@ export default function ProductPage() {
 
       <section className="product-stage">
         <div className="product-gallery">
-          <motion.div className="gallery-main" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7 }}>
-            <img src={gallery[0]} alt="Parure Nuage en percale de coton ivoire dans une chambre lumineuse"/>
-            <span className="gallery-count">01 / 03</span>
+          <motion.div className="gallery-main interactive-gallery" onClick={() => setActiveImage((activeImage + 1) % gallery.length)} role="button" tabIndex={0} aria-label="Afficher l’image suivante" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7 }}>
+            <AnimatePresence mode="wait"><motion.img key={activeImage} src={gallery[activeImage]} alt={`Parure Nuage, vue ${activeImage + 1}`} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}/></AnimatePresence>
+            <span className="gallery-count">{String(activeImage + 1).padStart(2,"0")} / 03</span>
+            <span className="tap-image-hint">Cliquer pour changer <ArrowRight size={13}/></span>
           </motion.div>
           <div className="gallery-pair">
             <img src={gallery[1]} alt="Détail du tissu de la Parure Nuage"/>

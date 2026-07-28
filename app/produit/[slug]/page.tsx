@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -20,6 +20,11 @@ export default function CatalogProductPage() {
   const related = catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3);
   const changeImage = (direction: number) => setActiveImage((activeImage + direction + product.images.length) % product.images.length);
 
+  useEffect(() => {
+    setActiveImage(0);
+    setChoice(product.sizes[0]);
+  }, [product.slug, product.sizes]);
+
   return (
     <main className="product-page">
       <header className="detail-header">
@@ -35,12 +40,22 @@ export default function CatalogProductPage() {
 
       <section className="product-stage">
         <div className="product-gallery">
-          <motion.div className="gallery-main interactive-gallery" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }}>
+          <motion.div
+            className="gallery-main interactive-gallery"
+            initial={{ opacity: 0, scale: .985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            onClick={() => changeImage(1)}
+            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") changeImage(1); }}
+            role="button"
+            tabIndex={0}
+            aria-label="Afficher l’image suivante"
+          >
             <AnimatePresence mode="wait">
               <motion.img key={activeImage} src={product.images[activeImage]} alt={`${product.name}, vue ${activeImage + 1}`} initial={{ opacity: 0, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>
             </AnimatePresence>
             <span className="gallery-count">{String(activeImage + 1).padStart(2, "0")} / {String(product.images.length).padStart(2, "0")}</span>
-            {product.images.length > 1 && <div className="gallery-arrows"><button onClick={() => changeImage(-1)} aria-label="Image précédente"><ChevronLeft/></button><button onClick={() => changeImage(1)} aria-label="Image suivante"><ChevronRight/></button></div>}
+            <span className="tap-image-hint">Cliquer pour changer <ArrowRight size={13}/></span>
+            {product.images.length > 1 && <div className="gallery-arrows" onClick={(event) => event.stopPropagation()}><button onClick={() => changeImage(-1)} aria-label="Image précédente"><ChevronLeft/></button><button onClick={() => changeImage(1)} aria-label="Image suivante"><ChevronRight/></button></div>}
             {product.salePrice && <span className="gallery-sale">−{Math.round((1 - product.salePrice / product.price) * 100)}%</span>}
           </motion.div>
           <div className="gallery-thumbnails" aria-label="Choisir une image">
