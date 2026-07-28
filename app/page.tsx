@@ -22,18 +22,18 @@ const products = catalog;
 const categories = [
   {
     title: "La chambre",
-    eyebrow: "Un luxe qui se vit",
-    image: "https://images.unsplash.com/photo-1615529162924-f8605388461d?auto=format&fit=crop&w=1400&q=90",
+    eyebrow: "Votre meilleur endroit",
+    image: "/products/housse-motif-harmonie-azur/02.jpg",
   },
   {
     title: "Le bain",
-    eyebrow: "Rituels quotidiens",
-    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=90",
+    eyebrow: "Le doux après l’eau",
+    image: "/products/serviette-de-bain-coton-eponge/02.jpg",
   },
   {
-    title: "Les essentiels",
-    eyebrow: "Objets choisis",
-    image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&q=90",
+    title: "Le salon",
+    eyebrow: "Un détail change tout",
+    image: "/products/coussin-tufte-multicolore-pompons/01.jpg",
   },
 ];
 
@@ -105,13 +105,13 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="eyebrow">Collection Automne · Hiver 2026</p>
-          <h1>Le beau<br />vous repose.</h1>
+          <p className="eyebrow">Koom Home · Bruxelles</p>
+          <h1>Rentrez.<br />Soufflez.</h1>
           <p className="hero-copy">
-            Des matières naturelles, des couleurs silencieuses<br className="desktop-break" /> et le confort comme seule évidence.
+            Des parures qui changent l’ambiance d’une chambre<br className="desktop-break" /> et donnent vraiment envie de rentrer chez soi.
           </p>
           <a className="text-link light" href="#nouveautes">
-            Découvrir la collection <ArrowRight size={17} />
+            Trouver votre parure <ArrowRight size={17} />
           </a>
         </motion.div>
         <a className="hero-index" href="#nouveautes" aria-label="Défiler vers la sélection">
@@ -120,19 +120,19 @@ export default function Home() {
       </section>
 
       <section className="intro section-pad">
-        <p className="eyebrow dark">Notre philosophie</p>
-        <h2>La maison comme un refuge,<br />pensée dans chaque détail.</h2>
+        <p className="eyebrow dark">Pourquoi Koom Home</p>
+        <h2>Parce qu’on dort mieux<br />dans une chambre qu’on aime.</h2>
         <p>
-          Koom Home imagine un intérieur tactile et apaisant. Du linge qui s’adoucit avec le temps,
-          des objets qui traversent les saisons, et une qualité que l’on ressent avant même de la voir.
+          Nous choisissons des motifs qui ont du caractère, des couleurs faciles à vivre et des textiles
+          agréables dès la première nuit. Rien de compliqué : juste de belles pièces pour se sentir bien chez soi.
         </p>
       </section>
 
       <section id="nouveautes" className="products section-pad">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark">Sélection du moment</p>
-            <h2>Les nouveaux essentiels</h2>
+            <p className="eyebrow dark">Nos coups de cœur</p>
+            <h2>Vos chambres vont les aimer.</h2>
           </div>
           <Link href="/collections" className="text-link">Voir toute la collection <ArrowRight size={16} /></Link>
         </div>
@@ -190,21 +190,21 @@ export default function Home() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="eyebrow dark">La matière d’abord</p>
-          <h2>Le lin, dans sa plus belle nature.</h2>
+          <p className="eyebrow dark">Une chambre, une humeur</p>
+          <h2>Le motif qui change toute la pièce.</h2>
           <p>
-            Cultivé en Europe et lavé dans nos ateliers, notre lin révèle un toucher souple,
-            une texture vivante et une élégance naturellement imparfaite.
+            Harmonie Azur apporte juste ce qu’il faut de couleur pour réveiller la chambre sans la surcharger.
+            Une parure fraîche, douce et facile à associer — celle qu’on remarque, puis qu’on garde longtemps.
           </p>
-          <a className="text-link" href="#nouveautes">Explorer la collection en lin <ArrowRight size={16} /></a>
+          <Link className="text-link" href="/produit/housse-motif-harmonie-azur">Voir Harmonie Azur <ArrowRight size={16} /></Link>
         </motion.div>
       </section>
 
       <section id="maison" className="categories section-pad">
         <div className="section-heading">
           <div>
-            <p className="eyebrow dark">Pièce par pièce</p>
-            <h2>Habiter autrement</h2>
+            <p className="eyebrow dark">Pour chaque moment</p>
+            <h2>Ce qui rend la maison vraiment vôtre.</h2>
           </div>
         </div>
         <div className="category-grid">
@@ -222,9 +222,9 @@ export default function Home() {
       </section>
 
       <section className="services">
-        <div><span>01</span><h3>Livraison offerte</h3><p>Dès 100 € en Belgique et en France</p></div>
-        <div><span>02</span><h3>Matières choisies</h3><p>Naturelles, durables et certifiées</p></div>
-        <div><span>03</span><h3>Conseil personnel</h3><p>Une équipe à votre écoute</p></div>
+        <div><span>01</span><h3>Livraison offerte</h3><p>Dès 80 € et expédition sous 24–48 h</p></div>
+        <div><span>02</span><h3>Choisi pour durer</h3><p>Des couleurs et des matières qui vivent bien</p></div>
+        <div><span>03</span><h3>Une vraie équipe</h3><p>À Bruxelles, disponible quand vous en avez besoin</p></div>
       </section>
 
       <div className="footer-shell">
@@ -232,10 +232,10 @@ export default function Home() {
           <div className="newsletter-stamp" aria-hidden="true">KH</div>
           <div className="newsletter-copy">
             <p className="eyebrow">La lettre Koom</p>
-            <h2>Des histoires pour<br /><em>mieux habiter.</em></h2>
+            <h2>Un peu d’inspiration.<br /><em>Jamais de bruit.</em></h2>
           </div>
           <div className="newsletter-form-wrap">
-            <p>Une lettre douce, une à deux fois par mois. Nouveautés, matières et inspirations choisies.</p>
+            <p>Une à deux fois par mois, on vous écrit comme à un ami : nouvelles pièces, idées simples et belles chambres.</p>
             <form onSubmit={(event) => { event.preventDefault(); setAnnouncement("Merci, bienvenue chez Koom Home"); }}>
               <label className="sr-only" htmlFor="email">Votre adresse e-mail</label>
               <input id="email" type="email" placeholder="Votre adresse e-mail" required />
@@ -247,7 +247,7 @@ export default function Home() {
 
         <footer>
         <div className="footer-orbit" aria-hidden="true">K</div>
-        <p className="footer-manifesto">Dormir mieux.<br/><em>Habiter beau.</em></p>
+        <p className="footer-manifesto">On est bien,<br/><em>quand on est chez soi.</em></p>
         <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
         <div className="footer-grid">
           <div><h4>Collections</h4><a href="#">Chambre</a><a href="#">Bain</a><a href="#">Maison</a><a href="#">Nouveautés</a></div>

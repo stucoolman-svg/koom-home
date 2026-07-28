@@ -37,7 +37,7 @@ img { display: block; width: 100%; }
 body[data-scrolled="true"] .bag-button span { color: white; background: var(--ink); }
 .mobile-only { display: none; }
 
-.hero { height: min(900px, calc(100vh - 48px)); min-height: 660px; margin: 16px; position: relative; background: url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2400&q=94") center 52% / cover no-repeat; color: white; overflow: hidden; border-radius: 0 0 56px 56px; }
+.hero { height: min(900px, calc(100vh - 48px)); min-height: 660px; margin: 16px; position: relative; background: url("/koom-hero-florale-v2.png") center 52% / cover no-repeat; color: white; overflow: hidden; border-radius: 0 0 56px 56px; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23,16,12,.57) 0%, rgba(23,16,12,.13) 61%, rgba(23,16,12,.24) 100%), linear-gradient(0deg, rgba(20,13,9,.28), transparent 45%); }
 .hero-content { position: absolute; left: 8.5vw; bottom: 13%; z-index: 1; }
 .eyebrow { margin: 0 0 22px; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
@@ -83,7 +83,7 @@ body[data-scrolled="true"] .bag-button span { color: white; background: var(--in
 .catalog-cta p { margin: 0; color: #948b82; font: italic 13px Georgia, serif; }
 
 .story { min-height: 760px; margin: 0 20px; background: #ded6cb; display: grid; grid-template-columns: 57% 43%; border-radius: 54px 54px 16px 54px; overflow: hidden; }
-.story-image { background: url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=92") center / cover; }
+.story-image { background: url("/products/housse-motif-harmonie-azur/02.jpg") center / cover; }
 .story-card { align-self: center; padding: 7vw; }
 .story-card h2 { font-size: clamp(46px, 5vw, 72px); }
 .story-card > p:not(.eyebrow) { max-width: 470px; margin: 32px 0; color: #665e56; font-family: Georgia, serif; line-height: 1.8; }

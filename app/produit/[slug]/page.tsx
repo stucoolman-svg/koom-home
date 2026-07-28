@@ -19,6 +19,11 @@ export default function CatalogProductPage() {
   const [zoomed, setZoomed] = useState(false);
   const [open, setOpen] = useState("details");
   const unitPrice = product.salePrice ?? product.price;
+  const humanDescription = product.category.includes("Chambre")
+    ? "Une parure qui donne du relief à la chambre sans en faire trop. Douce au toucher, simple à vivre et assez belle pour donner envie de refaire le lit chaque matin."
+    : product.category === "Salle de bain"
+      ? "La serviette que l’on cherche après une douche chaude : moelleuse, absorbante et agréable contre la peau. Un petit confort que l’on apprécie tous les jours."
+      : "Un coussin suffit parfois à réveiller tout un canapé. Celui-ci apporte de la texture, une vraie touche de couleur et ce petit supplément de chaleur qui rend un salon accueillant.";
   const related = catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3);
   const changeImage = (direction: number) => setActiveImage((activeImage + direction + product.images.length) % product.images.length);
 
@@ -98,7 +103,7 @@ export default function CatalogProductPage() {
           <p className={`product-price ${product.salePrice ? "has-sale" : ""}`}>
             {product.salePrice && <s>{money(product.price)}</s>} {money(unitPrice)} <span>TVA incluse</span>
           </p>
-          <p className="product-description">{product.detail}. Une pièce choisie pour sa douceur, ses nuances et sa capacité à transformer la maison sans jamais la surcharger.</p>
+          <p className="product-description">{humanDescription}</p>
 
           <div className="selector-block">
             <div className="selector-label"><span>{product.slug.includes("serviette") ? "Couleur" : "Dimension"}</span><strong>{choice}</strong></div>
@@ -115,7 +120,7 @@ export default function CatalogProductPage() {
 
           <div className="product-accordions">
             {[
-              ["details", "Description & matière", "Des matières agréables au toucher et une fabrication pensée pour accompagner votre quotidien. Les détails de finition signent la qualité Koom Home."],
+              ["details", "Pourquoi vous allez l’aimer", humanDescription],
               ["included", "Dimensions & composition", `${choice}. Le contenu exact et les variations disponibles sont indiqués dans votre sélection ci-dessus.`],
               ["delivery", "Entretien & livraison", "Entretien doux recommandé. Livraison offerte dès 100 € en Belgique et en France. Retours sous 30 jours."],
             ].map(([id, title, copy]) => (

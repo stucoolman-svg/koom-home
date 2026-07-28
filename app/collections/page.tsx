@@ -32,8 +32,8 @@ export default function CollectionsPage() {
       </header>
 
       <section className="collection-hero">
-        <div><p className="eyebrow dark">Le catalogue Koom</p><h1>Objets pour<br/><em>vivre doucement.</em></h1></div>
-        <div className="collection-hero-note"><span>12</span><p>pièces choisies pour donner du caractère aux gestes du quotidien.</p></div>
+        <div><p className="eyebrow dark">Toute la collection</p><h1>Des pièces qui<br/><em>font du bien.</em></h1></div>
+        <div className="collection-hero-note"><span>12</span><p>produits choisis avec une idée simple : vous aider à aimer encore plus votre maison.</p></div>
       </section>
 
       <button className="mobile-filter-trigger" onClick={() => setFiltersOpen(true)}><SlidersHorizontal size={16}/><span>Filtrer la collection</span><i>{filter === "Tout" ? "Toutes" : filter}</i></button>
