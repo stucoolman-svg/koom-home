@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { catalog, money } from "./catalog";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -16,32 +17,7 @@ import {
   X,
 } from "lucide-react";
 
-const products = [
-  {
-    name: "Parure Nuage",
-    detail: "Percale de coton lavé · Ivoire",
-    price: "149 €",
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=88",
-  },
-  {
-    name: "Housse Lin Naturel",
-    detail: "Lin européen · Sable",
-    price: "189 €",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=88",
-  },
-  {
-    name: "Plaid Alba",
-    detail: "Laine mérinos · Écru",
-    price: "119 €",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=88",
-  },
-  {
-    name: "Coussin Sienne",
-    detail: "Velours de coton · Tabac",
-    price: "59 €",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88",
-  },
-];
+const products = catalog;
 
 const categories = [
   {
@@ -169,9 +145,10 @@ export default function Home() {
               transition={{ delay: index * 0.07, duration: 0.6 }}
             >
               <div className="product-image-wrap">
-                <Link href="/produit/parure-nuage" aria-label={`Voir ${product.name}`}>
-                  <img src={product.image} alt={product.name} className="product-image" />
+                <Link href={`/produit/${product.slug}`} aria-label={`Voir ${product.name}`}>
+                  <img src={product.images[0]} alt={product.name} className="product-image" />
                 </Link>
+                {product.salePrice && <span className="sale-badge">Prix doux</span>}
                 <button
                   className={`favorite ${favorites.includes(index) ? "active" : ""}`}
                   aria-label={favorites.includes(index) ? "Retirer des favoris" : "Ajouter aux favoris"}
@@ -185,10 +162,12 @@ export default function Home() {
               </div>
               <div className="product-info">
                 <div>
-                  <h3><Link href="/produit/parure-nuage">{product.name}</Link></h3>
+                  <h3><Link href={`/produit/${product.slug}`}>{product.name}</Link></h3>
                   <p>{product.detail}</p>
                 </div>
-                <span>{product.price}</span>
+                <span className={product.salePrice ? "sale-price" : ""}>
+                  {product.salePrice ? <><s>{money(product.price)}</s>{money(product.salePrice)}</> : money(product.price)}
+                </span>
               </div>
             </motion.article>
           ))}
@@ -241,18 +220,25 @@ export default function Home() {
         <div><span>03</span><h3>Conseil personnel</h3><p>Une équipe à votre écoute</p></div>
       </section>
 
-      <section className="newsletter">
-        <p className="eyebrow">La lettre Koom</p>
-        <h2>Des histoires pour<br />mieux habiter.</h2>
-        <form onSubmit={(event) => { event.preventDefault(); setAnnouncement("Merci, bienvenue chez Koom Home"); }}>
-          <label className="sr-only" htmlFor="email">Votre adresse e-mail</label>
-          <input id="email" type="email" placeholder="Votre adresse e-mail" required />
-          <button type="submit" aria-label="S’inscrire à la newsletter"><ArrowRight size={19} /></button>
-        </form>
-        <p className="privacy">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
-      </section>
+      <div className="footer-shell">
+        <section className="newsletter">
+          <div className="newsletter-stamp" aria-hidden="true">KH</div>
+          <div className="newsletter-copy">
+            <p className="eyebrow">La lettre Koom</p>
+            <h2>Des histoires pour<br /><em>mieux habiter.</em></h2>
+          </div>
+          <div className="newsletter-form-wrap">
+            <p>Une lettre douce, une à deux fois par mois. Nouveautés, matières et inspirations choisies.</p>
+            <form onSubmit={(event) => { event.preventDefault(); setAnnouncement("Merci, bienvenue chez Koom Home"); }}>
+              <label className="sr-only" htmlFor="email">Votre adresse e-mail</label>
+              <input id="email" type="email" placeholder="Votre adresse e-mail" required />
+              <button type="submit" aria-label="S’inscrire à la newsletter"><ArrowRight size={19} /></button>
+            </form>
+            <p className="privacy">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
+          </div>
+        </section>
 
-      <footer>
+        <footer>
         <div className="footer-orbit" aria-hidden="true">K</div>
         <p className="footer-manifesto">Dormir mieux.<br/><em>Habiter beau.</em></p>
         <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
@@ -263,7 +249,8 @@ export default function Home() {
           <div><h4>Nous suivre</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Koom Home</span><span>Conditions · Confidentialité · Cookies</span><span>Belgique / EUR</span></div>
-      </footer>
+        </footer>
+      </div>
 
       <AnimatePresence>
         {(menuOpen || searchOpen || cartOpen) && (
@@ -298,8 +285,8 @@ export default function Home() {
               <div className="empty-cart"><ShoppingBag size={34} strokeWidth={1} /><p>Votre panier attend ses essentiels.</p><button onClick={() => setCartOpen(false)}>Découvrir la collection</button></div>
             ) : (
               <div className="cart-content">
-                <div className="cart-line"><img src={products[0].image} alt="" /><div><h3>Parure Nuage</h3><p>Percale de coton · Ivoire</p><div className="quantity"><Minus size={14}/><span>{cartCount}</span><Plus size={14}/></div></div><strong>{cartCount * 149} €</strong></div>
-                <div className="cart-total"><span>Sous-total</span><strong>{cartCount * 149} €</strong></div>
+                <div className="cart-line"><img src={products[0].images[0]} alt="" /><div><h3>{products[0].name}</h3><p>{products[0].detail}</p><div className="quantity"><Minus size={14}/><span>{cartCount}</span><Plus size={14}/></div></div><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
+                <div className="cart-total"><span>Sous-total</span><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
                 <button className="checkout">Commander</button>
               </div>
             )}

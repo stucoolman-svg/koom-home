@@ -1,0 +1,123 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, Check, ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { catalog, money } from "../../catalog";
+
+export default function CatalogProductPage() {
+  const params = useParams<{ slug: string }>();
+  const product = useMemo(() => catalog.find((item) => item.slug === params.slug) ?? catalog[0], [params.slug]);
+  const [choice, setChoice] = useState(product.sizes[0]);
+  const [quantity, setQuantity] = useState(1);
+  const [favorite, setFavorite] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [open, setOpen] = useState("details");
+  const unitPrice = product.salePrice ?? product.price;
+  const related = catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3);
+
+  return (
+    <main className="product-page">
+      <header className="detail-header">
+        <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20} strokeWidth={1.4}/></button>
+        <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
+        <Link href="/" className="brand">KOOM <span>HOME</span></Link>
+        <div className="header-actions">
+          <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
+          <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span></button>
+        </div>
+      </header>
+
+      <section className="product-stage">
+        <div className="product-gallery">
+          <motion.div className="gallery-main" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }}>
+            <img src={product.images[0]} alt={product.name}/>
+            <span className="gallery-count">01 / {String(product.images.length).padStart(2, "0")}</span>
+            {product.salePrice && <span className="gallery-sale">−{Math.round((1 - product.salePrice / product.price) * 100)}%</span>}
+          </motion.div>
+          {product.images.length > 1 && (
+            <div className="gallery-pair real-gallery">
+              <img src={product.images[1]} alt={`Détail de ${product.name}`}/>
+              <div className="gallery-note"><span>Choisi<br/>pour vous</span><i>Koom Home</i></div>
+              <img src={product.images[2] ?? product.images[0]} alt={`${product.name}, seconde vue`}/>
+            </div>
+          )}
+        </div>
+
+        <motion.aside className="product-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="product-breadcrumb">{product.category} <span>/</span> Collection Koom</div>
+          <div className="product-title-row">
+            <div><p className="eyebrow dark">La sélection Koom</p><h1 className="real-product-title">{product.name}</h1></div>
+            <button className={`detail-heart ${favorite ? "active" : ""}`} onClick={() => setFavorite(!favorite)} aria-label="Ajouter aux favoris"><Heart fill={favorite ? "currentColor" : "none"} strokeWidth={1.2}/></button>
+          </div>
+          <p className={`product-price ${product.salePrice ? "has-sale" : ""}`}>
+            {product.salePrice && <s>{money(product.price)}</s>} {money(unitPrice)} <span>TVA incluse</span>
+          </p>
+          <p className="product-description">{product.detail}. Une pièce choisie pour sa douceur, ses nuances et sa capacité à transformer la maison sans jamais la surcharger.</p>
+
+          <div className="selector-block">
+            <div className="selector-label"><span>{product.slug.includes("serviette") ? "Couleur" : "Dimension"}</span><strong>{choice}</strong></div>
+            <div className="size-list dynamic-sizes">
+              {product.sizes.map((item) => <button key={item} className={choice === item ? "selected" : ""} onClick={() => setChoice(item)}>{item}</button>)}
+            </div>
+          </div>
+
+          <div className="buy-row">
+            <div className="quantity-picker"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Retirer"><Minus size={14}/></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)} aria-label="Ajouter"><Plus size={14}/></button></div>
+            <button className="add-main" onClick={() => setCartOpen(true)}><span>Ajouter au panier</span><span>{money(unitPrice * quantity)}</span></button>
+          </div>
+          <p className="stock-line"><i/><span>En stock · expédition sous 24–48 h</span></p>
+
+          <div className="product-accordions">
+            {[
+              ["details", "Description & matière", "Des matières agréables au toucher et une fabrication pensée pour accompagner votre quotidien. Les détails de finition signent la qualité Koom Home."],
+              ["included", "Dimensions & composition", `${choice}. Le contenu exact et les variations disponibles sont indiqués dans votre sélection ci-dessus.`],
+              ["delivery", "Entretien & livraison", "Entretien doux recommandé. Livraison offerte dès 100 € en Belgique et en France. Retours sous 30 jours."],
+            ].map(([id, title, copy]) => (
+              <div className="accordion" key={id}>
+                <button onClick={() => setOpen(open === id ? "" : id)}><span>{title}</span><ChevronDown size={17} className={open === id ? "rotate" : ""}/></button>
+                <AnimatePresence initial={false}>{open === id && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{copy}</motion.p>}</AnimatePresence>
+              </div>
+            ))}
+          </div>
+        </motion.aside>
+      </section>
+
+      {related.length > 0 && (
+        <section className="complete-look real-related">
+          <p className="eyebrow dark">Dans la même collection</p>
+          <h2>Continuez l’histoire.</h2>
+          <div className="look-grid">
+            {related.map((item, index) => (
+              <Link href={`/produit/${item.slug}`} key={item.slug} className={`look-card look-${index + 1}`}>
+                <img src={item.images[0]} alt={item.name}/>
+                <div><h3>{item.name}</h3><span>{money(item.salePrice ?? item.price)}</span><button aria-label={`Voir ${item.name}`}><Plus size={15}/></button></div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <footer className="detail-footer">
+        <div className="footer-orbit" aria-hidden="true">K</div>
+        <div><p>Votre maison,<br/><em>votre rythme.</em></p><Link href="/" className="brand footer-brand">KOOM <span>HOME</span></Link></div>
+        <div className="detail-footer-links"><a href="#">Livraison & retours</a><a href="#">Nous contacter</a><a href="#">Instagram</a></div>
+        <div className="footer-bottom"><span>© 2026 Koom Home</span><span>Bruxelles · Belgique</span></div>
+      </footer>
+
+      <AnimatePresence>
+        {cartOpen && <>
+          <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCartOpen(false)}/>
+          <motion.aside className="drawer cart-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}>
+            <button className="close" onClick={() => setCartOpen(false)} aria-label="Fermer"><X/></button>
+            <div className="cart-success"><span><Check/></span><p className="eyebrow dark">Ajouté à votre sélection</p><h2>Une belle maison<br/>se prépare.</h2></div>
+            <div className="cart-line detail-cart"><img src={product.images[0]} alt=""/><div><h3>{product.name}</h3><p>{choice}</p><p>Quantité : {quantity}</p></div><strong>{money(unitPrice * quantity)}</strong></div>
+            <button className="checkout">Voir le panier · {money(unitPrice * quantity)}</button>
+          </motion.aside>
+        </>}
+      </AnimatePresence>
+    </main>
+  );
+}
