@@ -132,10 +132,10 @@ export default function Home() {
             <p className="eyebrow dark">Sélection du moment</p>
             <h2>Les nouveaux essentiels</h2>
           </div>
-          <a href="#collection" className="text-link">Voir toute la collection <ArrowRight size={16} /></a>
+          <Link href="/collections" className="text-link">Voir toute la collection <ArrowRight size={16} /></Link>
         </div>
         <div className="product-grid">
-          {products.map((product, index) => (
+          {products.slice(0, 4).map((product, index) => (
             <motion.article
               className="product-card"
               key={product.name}
@@ -146,7 +146,8 @@ export default function Home() {
             >
               <div className="product-image-wrap">
                 <Link href={`/produit/${product.slug}`} aria-label={`Voir ${product.name}`}>
-                  <img src={product.images[0]} alt={product.name} className="product-image" />
+                  <img src={product.images[0]} alt={product.name} className="product-image product-image-primary" />
+                  <img src={product.images[1] ?? product.images[0]} alt="" className="product-image product-image-hover" />
                 </Link>
                 {product.salePrice && <span className="sale-badge">Prix doux</span>}
                 <button
@@ -157,7 +158,7 @@ export default function Home() {
                   <Heart size={19} fill={favorites.includes(index) ? "currentColor" : "none"} strokeWidth={1.3} />
                 </button>
                 <button className="quick-add" onClick={() => addToCart(product.name)}>
-                  Ajouter au panier
+                  <span>Ajouter au panier</span><Plus className="quick-add-icon" size={17}/>
                 </button>
               </div>
               <div className="product-info">
@@ -171,6 +172,10 @@ export default function Home() {
               </div>
             </motion.article>
           ))}
+        </div>
+        <div className="catalog-cta">
+          <Link href="/collections" className="catalog-button"><span>Voir tous les produits</span><ArrowRight size={17}/></Link>
+          <p>12 pièces choisies pour la chambre, le bain et le salon.</p>
         </div>
       </section>
 
@@ -202,14 +207,14 @@ export default function Home() {
         </div>
         <div className="category-grid">
           {categories.map((category) => (
-            <a href="#nouveautes" className="category-card" key={category.title}>
+            <Link href={`/collections?categorie=${category.title === "Le bain" ? "Salle de bain" : category.title === "La chambre" ? "Chambre" : "Salon"}`} className="category-card" key={category.title}>
               <img src={category.image} alt="" />
               <div className="category-copy">
                 <p>{category.eyebrow}</p>
                 <h3>{category.title}</h3>
                 <span>Découvrir <ArrowRight size={16} /></span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

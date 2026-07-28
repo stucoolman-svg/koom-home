@@ -4,19 +4,21 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Check, ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
 import { catalog, money } from "../../catalog";
 
 export default function CatalogProductPage() {
   const params = useParams<{ slug: string }>();
   const product = useMemo(() => catalog.find((item) => item.slug === params.slug) ?? catalog[0], [params.slug]);
   const [choice, setChoice] = useState(product.sizes[0]);
+  const [activeImage, setActiveImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [favorite, setFavorite] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [open, setOpen] = useState("details");
   const unitPrice = product.salePrice ?? product.price;
   const related = catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3);
+  const changeImage = (direction: number) => setActiveImage((activeImage + direction + product.images.length) % product.images.length);
 
   return (
     <main className="product-page">
@@ -32,16 +34,22 @@ export default function CatalogProductPage() {
 
       <section className="product-stage">
         <div className="product-gallery">
-          <motion.div className="gallery-main" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }}>
-            <img src={product.images[0]} alt={product.name}/>
-            <span className="gallery-count">01 / {String(product.images.length).padStart(2, "0")}</span>
+          <motion.div className="gallery-main interactive-gallery" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }}>
+            <AnimatePresence mode="wait">
+              <motion.img key={activeImage} src={product.images[activeImage]} alt={`${product.name}, vue ${activeImage + 1}`} initial={{ opacity: 0, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>
+            </AnimatePresence>
+            <span className="gallery-count">{String(activeImage + 1).padStart(2, "0")} / {String(product.images.length).padStart(2, "0")}</span>
+            {product.images.length > 1 && <div className="gallery-arrows"><button onClick={() => changeImage(-1)} aria-label="Image précédente"><ChevronLeft/></button><button onClick={() => changeImage(1)} aria-label="Image suivante"><ChevronRight/></button></div>}
             {product.salePrice && <span className="gallery-sale">−{Math.round((1 - product.salePrice / product.price) * 100)}%</span>}
           </motion.div>
+          <div className="gallery-thumbnails" aria-label="Choisir une image">
+            {product.images.map((image, index) => <button key={image} className={activeImage === index ? "active" : ""} onClick={() => setActiveImage(index)} aria-label={`Afficher la vue ${index + 1}`}><img src={image} alt=""/></button>)}
+          </div>
           {product.images.length > 1 && (
             <div className="gallery-pair real-gallery">
-              <img src={product.images[1]} alt={`Détail de ${product.name}`}/>
+              <button onClick={() => setActiveImage(1)}><img src={product.images[1]} alt={`Détail de ${product.name}`}/></button>
               <div className="gallery-note"><span>Choisi<br/>pour vous</span><i>Koom Home</i></div>
-              <img src={product.images[2] ?? product.images[0]} alt={`${product.name}, seconde vue`}/>
+              <button onClick={() => setActiveImage(Math.min(2, product.images.length - 1))}><img src={product.images[2] ?? product.images[0]} alt={`${product.name}, seconde vue`}/></button>
             </div>
           )}
         </div>
@@ -115,6 +123,7 @@ export default function CatalogProductPage() {
             <div className="cart-success"><span><Check/></span><p className="eyebrow dark">Ajouté à votre sélection</p><h2>Une belle maison<br/>se prépare.</h2></div>
             <div className="cart-line detail-cart"><img src={product.images[0]} alt=""/><div><h3>{product.name}</h3><p>{choice}</p><p>Quantité : {quantity}</p></div><strong>{money(unitPrice * quantity)}</strong></div>
             <button className="checkout">Voir le panier · {money(unitPrice * quantity)}</button>
+            <button className="continue" onClick={() => setCartOpen(false)}>Continuer mes achats <ArrowRight size={15}/></button>
           </motion.aside>
         </>}
       </AnimatePresence>
