@@ -1040,3 +1040,60 @@ body:not([data-scrolled="true"]) .site-header .contact-header-link { background:
   .site-header { left:max(2.5vw, calc((100vw - 1680px)/2)); right:max(2.5vw, calc((100vw - 1680px)/2)); }
   .product-grid, .category-grid, .catalog-layout { max-width:1680px; margin-left:auto; margin-right:auto; }
 }
+
+/* Catalogue overlays stay inside the sculpted image shape */
+@media (min-width: 901px) {
+  .catalog-card-image > .favorite {
+    top:68px;
+    right:18px;
+    transform:none;
+  }
+  .catalog-card-image > .sale-badge {
+    top:68px;
+    left:18px;
+    transform:none;
+  }
+
+  /* Desktop hero: edge-to-edge at the top, sculpted after scroll */
+  .announcement {
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    background:rgba(58,45,36,.92);
+  }
+  .hero {
+    width:100%;
+    height:100svh;
+    min-height:700px;
+    margin:0;
+    border-radius:0;
+    transition:
+      width .85s cubic-bezier(.22,1,.36,1),
+      height .85s cubic-bezier(.22,1,.36,1),
+      margin .85s cubic-bezier(.22,1,.36,1),
+      border-radius .85s cubic-bezier(.22,1,.36,1),
+      box-shadow .85s ease;
+  }
+  body[data-scrolled="true"] .hero {
+    width:calc(100% - 32px);
+    height:min(900px, calc(100vh - 48px));
+    margin:16px;
+    border-radius:0 0 56px 56px;
+    box-shadow:0 24px 70px rgba(42,31,23,.12);
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-card-image > .favorite,
+  .catalog-card-image > .sale-badge { top:30px; }
+}
+
+@media (max-width: 600px) {
+  .catalog-card-image > .favorite,
+  .catalog-card-image > .sale-badge { top:22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { transition:none !important; }
+}
