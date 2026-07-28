@@ -304,5 +304,15 @@ for (const product of catalog) {
   }
 }
 
+const completedAiGalleries: Record<string, string[]> = {
+  "housse-motif-rosee-verte-elegance": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-motif-rosee-verte-elegance/0${number}.png`,
+  ),
+};
+
+for (const product of catalog) {
+  if (completedAiGalleries[product.slug]) product.images = completedAiGalleries[product.slug];
+}
+
 export const money = (value: number) =>
   `${value.toLocaleString("fr-BE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
