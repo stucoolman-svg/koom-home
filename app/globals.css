@@ -115,7 +115,7 @@ body[data-scrolled="true"] .bag-button span { color: white; background: var(--in
 .services h3 { margin: 0 0 8px; font: 400 18px Georgia, serif; }
 .services p { margin: 0; color: #857b72; font-size: 11px; }
 
-.footer-shell { margin: 0 16px 16px; background: #1f1c19; border-radius: 72px 72px 22px 22px; overflow: hidden; }
+.footer-shell { margin: 0 16px 16px; background: #1f1c19; border-radius: 72px 72px 22px 22px; overflow: hidden; transition: margin .75s cubic-bezier(.22,1,.36,1), border-radius .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); transform-origin: bottom center; }
 .newsletter { min-height: 510px; padding: 90px 6vw 70px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 7vw; align-items: center; position: relative; background: #ad715d; color: #f6f0e8; border-radius: 72px 72px 180px 72px; overflow: hidden; }
 .newsletter::after { content: ""; position: absolute; left: 55%; right: -10%; bottom: -65%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; pointer-events: none; }
 .newsletter-stamp { position: absolute; left: -40px; bottom: -82px; color: rgba(255,255,255,.055); font: 500 260px Georgia, serif; letter-spacing: -.12em; pointer-events: none; }
@@ -139,6 +139,18 @@ footer { padding: 75px 6vw 25px; background: #1f1c19; color: #ddd6cc; position: 
 .footer-grid h4 { margin: 0 0 12px; color: #81796f; text-transform: uppercase; font-size: 9px; letter-spacing: .16em; }
 .footer-grid a { font: 14px Georgia, serif; }
 .footer-bottom { margin-top: 70px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; color: #787168; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+body[data-footer-full="true"] .footer-shell,
+body[data-footer-full="true"] .detail-footer,
+body[data-footer-full="true"] .catalog-footer {
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.detail-footer,
+.catalog-footer {
+  transition: margin .75s cubic-bezier(.22,1,.36,1), border-radius .75s cubic-bezier(.22,1,.36,1);
+}
 
 .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(16,13,10,.57); backdrop-filter: blur(3px); }
 .drawer { position: fixed; top: 0; bottom: 0; width: min(480px, 100%); z-index: 90; background: var(--paper); color: var(--ink); padding: 80px 50px 45px; }

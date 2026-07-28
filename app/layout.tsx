@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import FooterEdgeMotion from "./FooterEdgeMotion";
 
 const serif = Cormorant_Garamond({
   variable: "--font-serif",
@@ -46,7 +47,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr">
-      <body className={`${serif.variable} ${sans.variable}`}>{children}</body>
+      <body className={`${serif.variable} ${sans.variable}`}>
+        <FooterEdgeMotion />
+        {children}
+      </body>
     </html>
   );
 }

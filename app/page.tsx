@@ -178,7 +178,7 @@ export default function Home() {
         </div>
         <div className="catalog-cta">
           <Link href="/collections" className="catalog-button"><span>Voir tous les produits</span><ArrowRight size={17}/></Link>
-          <p>12 pièces choisies pour la chambre, le bain et le salon.</p>
+          <p>{products.length} pièces choisies pour la chambre, le bain et le salon.</p>
         </div>
       </section>
 
