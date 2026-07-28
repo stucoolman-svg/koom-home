@@ -256,5 +256,53 @@ const missingProducts: Product[] = [
 
 catalog.push(...missingProducts);
 
+const numbered = (slug: string, count: number) =>
+  Array.from({ length: count }, (_, index) => `/original-complete/${slug}/${String(index + 1).padStart(2, "0")}.jpg`);
+const photographed = (slug: string, files: string[]) =>
+  files.map((file) => `/original-complete/${slug}/${file}`);
+
+const completeOriginalGalleries: Record<string, string[]> = {
+  "brume-lilas": photographed("brume-lilas", ["DSC02510.jpg", "DSC02547.jpg", "DSC02548.jpg", "DSC02553.jpg", "DSC02560.jpg"]),
+  "feline-rosee": photographed("feline-rosee", ["DSC02349.jpg", "DSC02350.jpg", "DSC02354.jpg", "DSC02359.jpg", "DSC02361.jpg"]),
+  "jardin-botanique": photographed("jardin-botanique", ["DSC02460.jpg", "DSC02465.jpg", "DSC02488.jpg", "DSC02499.jpg", "DSC02500.jpg"]),
+  "jardin-discret": photographed("jardin-discret", ["DSC01892.jpg", "DSC01910.jpg", "DSC01920.jpg", "DSC01952.jpg"]),
+  "jardin-pastel": photographed("jardin-pastel", ["DSC02376.jpg", "DSC02385.jpg", "DSC02392.jpg", "DSC02415.jpg", "DSC02428.jpg"]),
+  "kaki-velours": photographed("kaki-velours", ["DSC02064.jpg", "DSC02073.jpg", "DSC02075.jpg", "DSC02089.jpg", "DSC02100.jpg"]),
+  "leopard-creme": photographed("leopard-creme", ["DSC02288.jpg", "DSC02289.jpg", "DSC02311.jpg", "DSC02329.jpg"]),
+  "prairie-lilas": photographed("prairie-lilas", ["DSC02258.jpg", "DSC02260.jpg", "DSC02263.jpg", "DSC02267.jpg"]),
+  "rose-celeste": photographed("rose-celeste", ["DSC02202.jpg", "DSC02214.jpg", "DSC02224.jpg", "DSC02231.jpg", "DSC02238.jpg"]),
+  "tartan-sauge": photographed("tartan-sauge", ["DSC01999.jpg", "DSC02024.jpg", "DSC02025.jpg", "DSC02039.jpg", "DSC02058.jpg"]),
+  "savane-rose": photographed("savane-rose", ["DSC01699.jpg", "DSC01708.jpg", "DSC01711.jpg", "DSC01712.jpg"]),
+  "coussin-raye-noir-ecru-pompons": numbered("coussin-raye-noir-ecru-pompons", 2),
+  "coussin-raye-camel-pompons": numbered("coussin-raye-camel-pompons", 2),
+  "coussin-losanges-jaune": numbered("coussin-losanges-jaune", 3),
+  "housse-motif-carre-doux": numbered("housse-motif-carre-doux", 4),
+  "housse-motif-brume": numbered("housse-motif-brume", 4),
+  "housse-de-couette-motif-nuit-etoilee-bleu-reve": numbered("housse-de-couette-motif-nuit-etoilee-bleu-reve", 4),
+  "housse-de-couette-motif-roses-rayures-elegantes": numbered("housse-de-couette-motif-roses-rayures-elegantes", 4),
+  "coussin-rectangulaire-losanges-jaune-pompons": numbered("coussin-rectangulaire-losanges-jaune-pompons", 2),
+  "housse-de-couette-motif-fleurs-ciel-doux": numbered("housse-de-couette-motif-fleurs-ciel-doux", 4),
+  "housse-motif-harmonie-beige": numbered("housse-motif-harmonie-beige", 4),
+  "housse-motif-azur-delicat": numbered("housse-motif-azur-delicat", 4),
+  "coussin-tufte-ecru-pompons": numbered("coussin-tufte-ecru-pompons", 2),
+  "housse-motif-plume": numbered("housse-motif-plume", 4),
+  "housse-de-couette-motif-rayures-douces-harmonie-naturelle": numbered("housse-de-couette-motif-rayures-douces-harmonie-naturelle", 4),
+  "housse-motif-reve-bleu": numbered("housse-motif-reve-bleu", 4),
+  "housse-de-couette-motif-coeurs-passion-coloree": numbered("housse-de-couette-motif-coeurs-passion-coloree", 4),
+  "housse-motif-tulipe-douceur-rosee": numbered("housse-motif-tulipe-douceur-rosee", 4),
+  "housse-de-couette-motif-geometrie-bleu-moderne": numbered("housse-de-couette-motif-geometrie-bleu-moderne", 3),
+  "housse-de-couette-motif-rosaces-elegance-classique": numbered("housse-de-couette-motif-rosaces-elegance-classique", 4),
+  "housse-motif-eclat-rose": numbered("housse-motif-eclat-rose", 4),
+  "housse-motif-rosee-verte-elegance": numbered("housse-motif-rosee-verte-elegance", 4),
+};
+
+for (const product of catalog) {
+  const originals = completeOriginalGalleries[product.slug];
+  if (originals) {
+    const finishedEditorials = product.images.filter((image) => image.includes("editorial"));
+    product.images = [...finishedEditorials, ...originals];
+  }
+}
+
 export const money = (value: number) =>
   `${value.toLocaleString("fr-BE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
