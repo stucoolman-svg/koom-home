@@ -22,7 +22,7 @@ export default function GiftCardPage() {
         <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20}/></button>
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
-        <div className="header-actions"><span className="gift-header-pill active">Carte cadeau</span><button className="icon-button"><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
+        <div className="header-actions"><Link href="/contact" className="contact-header-link">Nous contacter</Link><span className="gift-header-pill active">Carte cadeau</span><button className="icon-button"><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
       </header>
 
       <section className="gift-stage">

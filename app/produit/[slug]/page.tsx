@@ -49,6 +49,7 @@ export default function CatalogProductPage() {
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
         <div className="header-actions">
+          <Link href="/contact" className="contact-header-link">Nous contacter</Link>
           <Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link>
           <Link href="/compte" className="icon-button" aria-label="Mon compte"><UserRound size={19} strokeWidth={1.4}/></Link>
           <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>

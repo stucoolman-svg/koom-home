@@ -83,6 +83,7 @@ export default function Home() {
           KOOM <span>HOME</span>
         </a>
         <div className="header-actions">
+          <Link href="/contact" className="contact-header-link">Nous contacter</Link>
           <button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}>
             <Search size={20} strokeWidth={1.45} />
           </button>
@@ -251,7 +252,7 @@ export default function Home() {
         <div className="footer-grid">
           <div><h4>Collections</h4><a href="#">Chambre</a><a href="#">Bain</a><a href="#">Maison</a><a href="#">Nouveautés</a></div>
           <div><h4>Aide</h4><a href="#">Livraison & retours</a><a href="#">Guide des tailles</a><a href="#">Entretien</a><a href="#">Nous contacter</a></div>
-          <div><h4>À propos</h4><a href="#">Notre histoire</a><a href="#">Nos matières</a><a href="#">Journal</a><a href="#">Nos engagements</a></div>
+          <div><h4>À propos</h4><Link href="/a-propos">Notre histoire</Link><a href="#">Nos matières</a><a href="#">Journal</a><Link href="/contact">Nous contacter</Link></div>
           <div><h4>Nous suivre</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
         </div>
         <div className="footer-bottom"><span>© 2026 Koom Home</span><span>Conditions · Confidentialité · Cookies</span><span>Belgique / EUR</span></div>

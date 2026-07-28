@@ -28,7 +28,7 @@ export default function CollectionsPage() {
         <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20}/></button>
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
-        <div className="header-actions"><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button" aria-label="Rechercher"><Search size={19}/></button><button className="icon-button bag-button" aria-label="Panier"><ShoppingBag size={19}/><span>0</span></button></div>
+        <div className="header-actions"><Link href="/contact" className="contact-header-link">Nous contacter</Link><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button" aria-label="Rechercher"><Search size={19}/></button><button className="icon-button bag-button" aria-label="Panier"><ShoppingBag size={19}/><span>0</span></button></div>
       </header>
 
       <section className="collection-hero">
