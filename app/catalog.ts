@@ -308,6 +308,48 @@ const completedAiGalleries: Record<string, string[]> = {
   "housse-motif-rosee-verte-elegance": [1, 2, 3, 4].map(
     (number) => `/editorial-products/housse-motif-rosee-verte-elegance/0${number}.png`,
   ),
+  "housse-motif-eclat-rose": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-motif-eclat-rose/0${number}.png`,
+  ),
+  "housse-de-couette-motif-rosaces-elegance-classique": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-de-couette-motif-rosaces-elegance-classique/0${number}.png`,
+  ),
+  "housse-de-couette-motif-geometrie-bleu-moderne": [1, 2, 3].map(
+    (number) => `/editorial-products/housse-de-couette-motif-geometrie-bleu-moderne/0${number}.png`,
+  ),
+  "housse-motif-tulipe-douceur-rosee": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-motif-tulipe-douceur-rosee/0${number}.png`,
+  ),
+  "brume-lilas": [1, 2, 3, 4, 5].map(
+    (number) => `/editorial-products/brume-lilas/0${number}.png`,
+  ),
+  "feline-rosee": [1, 2, 3, 4, 5].map(
+    (number) => `/editorial-products/feline-rosee/0${number}.png`,
+  ),
+  "coussin-losanges-jaune": [1, 2, 3].map(
+    (number) => `/editorial-products/coussin-losanges-jaune/0${number}.png`,
+  ),
+  "coussin-raye-camel-pompons": [1, 2].map(
+    (number) => `/editorial-products/coussin-raye-camel-pompons/0${number}.png`,
+  ),
+  "coussin-raye-noir-ecru-pompons": [1, 2].map(
+    (number) => `/editorial-products/coussin-raye-noir-ecru-pompons/0${number}.png`,
+  ),
+  "coussin-rectangulaire-losanges-jaune-pompons": [1, 2].map(
+    (number) => `/editorial-products/coussin-rectangulaire-losanges-jaune-pompons/0${number}.png`,
+  ),
+  "coussin-tufte-ecru-pompons": [1, 2].map(
+    (number) => `/editorial-products/coussin-tufte-ecru-pompons/0${number}.png`,
+  ),
+  "housse-motif-carre-doux": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-motif-carre-doux/0${number}.png`,
+  ),
+  "housse-motif-brume": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-motif-brume/0${number}.png`,
+  ),
+  "housse-de-couette-motif-nuit-etoilee-bleu-reve": [1, 2, 3, 4].map(
+    (number) => `/editorial-products/housse-de-couette-motif-nuit-etoilee-bleu-reve/0${number}.png`,
+  ),
 };
 
 for (const product of catalog) {
