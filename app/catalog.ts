@@ -224,5 +224,37 @@ export const catalog: Product[] = [
   },
 ];
 
+const importedGallery = (slug: string) => [
+  `/complete-catalog/${slug}/01.jpg`,
+  `/complete-catalog/${slug}/02.jpg`,
+];
+
+const missingProducts: Product[] = [
+  { name: "Savane Rose", slug: "savane-rose", category: "Saison", detail: "Parure estivale · Rose chaleureux", price: 60, salePrice: 49.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("savane-rose") },
+  { name: "Coussin rayé noir et écru à pompons", slug: "coussin-raye-noir-ecru-pompons", category: "Salon", detail: "Coton tissé · 45 × 45 cm", price: 6.95, sizes: ["45 × 45 cm"], images: importedGallery("coussin-raye-noir-ecru-pompons") },
+  { name: "Coussin rayé camel à pompons", slug: "coussin-raye-camel-pompons", category: "Salon", detail: "Coton tissé · 45 × 45 cm", price: 6.95, sizes: ["45 × 45 cm"], images: importedGallery("coussin-raye-camel-pompons") },
+  { name: "Coussin losanges jaune", slug: "coussin-losanges-jaune", category: "Salon", detail: "Coton tissé · 45 × 45 cm", price: 6.95, sizes: ["45 × 45 cm"], images: importedGallery("coussin-losanges-jaune") },
+  { name: "Carré Doux", slug: "housse-motif-carre-doux", category: "Chambre", detail: "Housse graphique · Tons naturels", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-carre-doux") },
+  { name: "Motif Brume", slug: "housse-motif-brume", category: "Saison", detail: "Housse légère · Palette brumeuse", price: 60, salePrice: 49.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-brume") },
+  { name: "Nuit Étoilée Bleu Rêve", slug: "housse-de-couette-motif-nuit-etoilee-bleu-reve", category: "Chambre", detail: "Housse imprimée · Bleu nuit", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-nuit-etoilee-bleu-reve") },
+  { name: "Roses Rayures Élégantes", slug: "housse-de-couette-motif-roses-rayures-elegantes", category: "Chambre", detail: "Housse florale · Rayures poudrées", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-roses-rayures-elegantes") },
+  { name: "Coussin rectangulaire losanges jaune à pompons", slug: "coussin-rectangulaire-losanges-jaune-pompons", category: "Salon", detail: "Coton tissé · 30 × 50 cm", price: 7.95, sizes: ["30 × 50 cm"], images: importedGallery("coussin-rectangulaire-losanges-jaune-pompons") },
+  { name: "Fleurs Ciel Doux", slug: "housse-de-couette-motif-fleurs-ciel-doux", category: "Saison", detail: "Housse florale · Bleu ciel", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-fleurs-ciel-doux") },
+  { name: "Harmonie Beige", slug: "housse-motif-harmonie-beige", category: "Chambre", detail: "Housse graphique · Beige naturel", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-harmonie-beige") },
+  { name: "Azur Délicat", slug: "housse-motif-azur-delicat", category: "Saison", detail: "Housse légère · Bleu azur", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-azur-delicat") },
+  { name: "Coussin tufté écru à pompons", slug: "coussin-tufte-ecru-pompons", category: "Salon", detail: "Coton tufté · 45 × 45 cm", price: 7.95, sizes: ["45 × 45 cm"], images: importedGallery("coussin-tufte-ecru-pompons") },
+  { name: "Motif Plume", slug: "housse-motif-plume", category: "Chambre", detail: "Housse imprimée · Motif plume", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-plume") },
+  { name: "Rayures Douces Harmonie Naturelle", slug: "housse-de-couette-motif-rayures-douces-harmonie-naturelle", category: "Chambre", detail: "Housse rayée · Tons naturels", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-rayures-douces-harmonie-naturelle") },
+  { name: "Rêve Bleu", slug: "housse-motif-reve-bleu", category: "Saison", detail: "Housse imprimée · Bleu lumineux", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-reve-bleu") },
+  { name: "Cœurs Passion Colorée", slug: "housse-de-couette-motif-coeurs-passion-coloree", category: "Chambre", detail: "Housse graphique · Couleurs passion", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-coeurs-passion-coloree") },
+  { name: "Tulipe Douceur Rosée", slug: "housse-motif-tulipe-douceur-rosee", category: "Saison", detail: "Housse florale · Rose tendre", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-tulipe-douceur-rosee") },
+  { name: "Géométrie Bleu Moderne", slug: "housse-de-couette-motif-geometrie-bleu-moderne", category: "Chambre", detail: "Housse graphique · Bleu moderne", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-geometrie-bleu-moderne") },
+  { name: "Rosaces Élégance Classique", slug: "housse-de-couette-motif-rosaces-elegance-classique", category: "Chambre", detail: "Housse à rosaces · Élégance classique", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-de-couette-motif-rosaces-elegance-classique") },
+  { name: "Motif Éclat Rose", slug: "housse-motif-eclat-rose", category: "Chambre", detail: "Housse graphique · Rose éclatant", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-eclat-rose") },
+  { name: "Rosée Verte Élégance", slug: "housse-motif-rosee-verte-elegance", category: "Chambre", detail: "Housse florale · Vert rosée", price: 75, salePrice: 64.95, sizes: ["160 × 200 cm", "180 × 200 cm"], images: importedGallery("housse-motif-rosee-verte-elegance") },
+];
+
+catalog.push(...missingProducts);
+
 export const money = (value: number) =>
   `${value.toLocaleString("fr-BE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
