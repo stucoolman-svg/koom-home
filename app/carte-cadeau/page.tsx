@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, CalendarDays, Gift, Mail, Menu, Search, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Mail, Menu, Search, ShoppingBag } from "lucide-react";
 import { money } from "../catalog";
 
 const amounts = [25, 50, 75, 100, 150, 200];
@@ -30,12 +30,13 @@ export default function GiftCardPage() {
           <div className="gift-art-copy"><p>Offrir Koom Home</p><h1>Un peu de beau,<br/><em>beaucoup de vous.</em></h1></div>
           <div className="gift-ribbon ribbon-one"/><div className="gift-ribbon ribbon-two"/>
           <div className="gift-petal petal-one"/><div className="gift-petal petal-two"/>
-          <motion.div className="gift-card-preview" animate={{ y: [0, -8, 0], rotate: [-2, -1, -2] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
-            <div className="gift-card-top"><span>KOOM HOME</span><Sparkles size={17}/></div>
+          <div className="gift-card-shadow-card"/>
+          <motion.div className="gift-card-preview" animate={{ y: [0, -6, 0], rotate: [-2, -1.3, -2] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
+            <div className="gift-card-top"><span>KOOM HOME</span><i>Nº KH–2026</i></div>
             <div className="gift-card-amount">{money(selectedAmount)}</div>
             <div className="gift-card-person"><span>Pour</span><strong>{recipient || "Une personne précieuse"}</strong></div>
             <p>{message || "Un cadeau pour mieux habiter."}</p>
-            <i>Valable 12 mois · En ligne</i>
+            <div className="gift-card-bottom"><i>Valable 12 mois · En ligne</i><b>KH</b></div>
           </motion.div>
         </motion.div>
 
@@ -66,7 +67,7 @@ export default function GiftCardPage() {
 
       <section className="gift-how">
         <p className="eyebrow dark">Simplement attentionné</p>
-        <div>{[["01","Vous composez","Montant, message et date : vous choisissez chaque détail."],["02","Nous l’envoyons","La carte arrive dans un bel e-mail signé Koom Home."],["03","Ils choisissent","Toute la collection est à eux, pendant douze mois."]].map(([n,t,c])=><article key={n}><span>{n}</span><Gift/><h3>{t}</h3><p>{c}</p></article>)}</div>
+        <div>{[["01","Vous composez","Montant, message et date : vous choisissez chaque détail."],["02","Nous l’envoyons","La carte arrive dans un bel e-mail signé Koom Home."],["03","Ils choisissent","Toute la collection est à eux, pendant douze mois."]].map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div>
       </section>
     </main>
   );

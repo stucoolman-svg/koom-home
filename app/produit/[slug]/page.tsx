@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Heart, Maximize2, Menu, Minus, Plus, Search, ShoppingBag, UserRound, X, ZoomIn, ZoomOut } from "lucide-react";
 import { catalog, money } from "../../catalog";
 
 export default function CatalogProductPage() {
@@ -15,6 +15,8 @@ export default function CatalogProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [favorite, setFavorite] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const [open, setOpen] = useState("details");
   const unitPrice = product.salePrice ?? product.price;
   const related = catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3);
@@ -25,6 +27,21 @@ export default function CatalogProductPage() {
     setChoice(product.sizes[0]);
   }, [product.slug, product.sizes]);
 
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxOpen(false);
+      if (event.key === "ArrowRight") changeImage(1);
+      if (event.key === "ArrowLeft") changeImage(-1);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [lightboxOpen, activeImage]);
+
   return (
     <main className="product-page">
       <header className="detail-header">
@@ -33,6 +50,7 @@ export default function CatalogProductPage() {
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
         <div className="header-actions">
           <Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link>
+          <Link href="/compte" className="icon-button" aria-label="Mon compte"><UserRound size={19} strokeWidth={1.4}/></Link>
           <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
           <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span></button>
         </div>
@@ -44,17 +62,17 @@ export default function CatalogProductPage() {
             className="gallery-main interactive-gallery"
             initial={{ opacity: 0, scale: .985 }}
             animate={{ opacity: 1, scale: 1 }}
-            onClick={() => changeImage(1)}
-            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") changeImage(1); }}
+            onClick={() => setLightboxOpen(true)}
+            onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setLightboxOpen(true); }}
             role="button"
             tabIndex={0}
-            aria-label="Afficher l’image suivante"
+            aria-label="Ouvrir la galerie en plein écran"
           >
             <AnimatePresence mode="wait">
               <motion.img key={activeImage} src={product.images[activeImage]} alt={`${product.name}, vue ${activeImage + 1}`} initial={{ opacity: 0, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>
             </AnimatePresence>
             <span className="gallery-count">{String(activeImage + 1).padStart(2, "0")} / {String(product.images.length).padStart(2, "0")}</span>
-            <span className="tap-image-hint">Cliquer pour changer <ArrowRight size={13}/></span>
+            <span className="tap-image-hint"><Maximize2 size={13}/> Voir en plein écran</span>
             {product.images.length > 1 && <div className="gallery-arrows" onClick={(event) => event.stopPropagation()}><button onClick={() => changeImage(-1)} aria-label="Image précédente"><ChevronLeft/></button><button onClick={() => changeImage(1)} aria-label="Image suivante"><ChevronRight/></button></div>}
             {product.salePrice && <span className="gallery-sale">−{Math.round((1 - product.salePrice / product.price) * 100)}%</span>}
           </motion.div>
@@ -132,6 +150,17 @@ export default function CatalogProductPage() {
       </footer>
 
       <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div className="product-lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={`Galerie de ${product.name}`}>
+            <div className="lightbox-top"><div><span>KOOM HOME</span><p>{product.name}</p></div><div><button onClick={() => setZoomed(!zoomed)} aria-label={zoomed ? "Réduire l’image" : "Agrandir l’image"}>{zoomed ? <ZoomOut/> : <ZoomIn/>}</button><button onClick={() => setLightboxOpen(false)} aria-label="Fermer"><X/></button></div></div>
+            <button className="lightbox-arrow prev" onClick={() => changeImage(-1)} aria-label="Image précédente"><ChevronLeft/></button>
+            <div className={`lightbox-image ${zoomed ? "zoomed" : ""}`} onClick={() => setZoomed(!zoomed)}>
+              <AnimatePresence mode="wait"><motion.img key={activeImage} src={product.images[activeImage]} alt={`${product.name}, vue ${activeImage + 1}`} initial={{opacity:0, x:20}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-20}}/></AnimatePresence>
+            </div>
+            <button className="lightbox-arrow next" onClick={() => changeImage(1)} aria-label="Image suivante"><ChevronRight/></button>
+            <div className="lightbox-bottom"><span>{String(activeImage + 1).padStart(2,"0")} / {String(product.images.length).padStart(2,"0")}</span><div>{product.images.map((image,index)=><button key={image} className={activeImage===index?"active":""} onClick={()=>setActiveImage(index)}><img src={image} alt={`Vue ${index+1}`}/></button>)}</div><p>Utilisez ← → pour naviguer</p></div>
+          </motion.div>
+        )}
         {cartOpen && <>
           <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCartOpen(false)}/>
           <motion.aside className="drawer cart-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}>
