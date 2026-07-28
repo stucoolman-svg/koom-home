@@ -1,0 +1,306 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Heart,
+  Menu,
+  Minus,
+  Plus,
+  Search,
+  ShoppingBag,
+  UserRound,
+  X,
+} from "lucide-react";
+
+const products = [
+  {
+    name: "Parure Nuage",
+    detail: "Percale de coton lavé · Ivoire",
+    price: "149 €",
+    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=88",
+  },
+  {
+    name: "Housse Lin Naturel",
+    detail: "Lin européen · Sable",
+    price: "189 €",
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=88",
+  },
+  {
+    name: "Plaid Alba",
+    detail: "Laine mérinos · Écru",
+    price: "119 €",
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=88",
+  },
+  {
+    name: "Coussin Sienne",
+    detail: "Velours de coton · Tabac",
+    price: "59 €",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=88",
+  },
+];
+
+const categories = [
+  {
+    title: "La chambre",
+    eyebrow: "Un luxe qui se vit",
+    image: "https://images.unsplash.com/photo-1615529162924-f8605388461d?auto=format&fit=crop&w=1400&q=90",
+  },
+  {
+    title: "Le bain",
+    eyebrow: "Rituels quotidiens",
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=90",
+  },
+  {
+    title: "Les essentiels",
+    eyebrow: "Objets choisis",
+    image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1400&q=90",
+  },
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [announcement, setAnnouncement] = useState("Livraison offerte dès 100 €");
+
+  useEffect(() => {
+    const onScroll = () => {
+      document.body.dataset.scrolled = window.scrollY > 40 ? "true" : "false";
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const addToCart = (name: string) => {
+    setCartCount((count) => count + 1);
+    setAnnouncement(`${name} ajouté au panier`);
+    setCartOpen(true);
+  };
+
+  return (
+    <main>
+      <div className="announcement" role="status">
+        <span>{announcement}</span>
+        <span className="announcement-side">Retours sous 30 jours</span>
+        <span className="announcement-side">Belgique · EUR</span>
+      </div>
+
+      <header className="site-header">
+        <button className="icon-button mobile-only" aria-label="Ouvrir le menu" onClick={() => setMenuOpen(true)}>
+          <Menu size={21} strokeWidth={1.5} />
+        </button>
+        <nav className="main-nav" aria-label="Navigation principale">
+          <a href="#nouveautes">Nouveautés</a>
+          <a href="#collection">Chambre</a>
+          <a href="#collection">Bain</a>
+          <a href="#maison">Maison</a>
+        </nav>
+        <a href="#" className="brand" aria-label="Koom Home, accueil">
+          KOOM <span>HOME</span>
+        </a>
+        <div className="header-actions">
+          <button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}>
+            <Search size={20} strokeWidth={1.45} />
+          </button>
+          <button className="icon-button desktop-icon" aria-label="Mon compte">
+            <UserRound size={20} strokeWidth={1.45} />
+          </button>
+          <button className="icon-button bag-button" aria-label={`Panier, ${cartCount} articles`} onClick={() => setCartOpen(true)}>
+            <ShoppingBag size={20} strokeWidth={1.45} />
+            <span>{cartCount}</span>
+          </button>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="hero-shade" />
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow">Collection Automne · Hiver 2026</p>
+          <h1>Le beau<br />vous repose.</h1>
+          <p className="hero-copy">
+            Des matières naturelles, des couleurs silencieuses<br className="desktop-break" /> et le confort comme seule évidence.
+          </p>
+          <a className="text-link light" href="#nouveautes">
+            Découvrir la collection <ArrowRight size={17} />
+          </a>
+        </motion.div>
+        <a className="hero-index" href="#nouveautes" aria-label="Défiler vers la sélection">
+          <span>01</span><i /><span>04</span>
+        </a>
+      </section>
+
+      <section className="intro section-pad">
+        <p className="eyebrow dark">Notre philosophie</p>
+        <h2>La maison comme un refuge,<br />pensée dans chaque détail.</h2>
+        <p>
+          Koom Home imagine un intérieur tactile et apaisant. Du linge qui s’adoucit avec le temps,
+          des objets qui traversent les saisons, et une qualité que l’on ressent avant même de la voir.
+        </p>
+      </section>
+
+      <section id="nouveautes" className="products section-pad">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow dark">Sélection du moment</p>
+            <h2>Les nouveaux essentiels</h2>
+          </div>
+          <a href="#collection" className="text-link">Voir toute la collection <ArrowRight size={16} /></a>
+        </div>
+        <div className="product-grid">
+          {products.map((product, index) => (
+            <motion.article
+              className="product-card"
+              key={product.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.07, duration: 0.6 }}
+            >
+              <div className="product-image-wrap">
+                <img src={product.image} alt={product.name} className="product-image" />
+                <button
+                  className={`favorite ${favorites.includes(index) ? "active" : ""}`}
+                  aria-label={favorites.includes(index) ? "Retirer des favoris" : "Ajouter aux favoris"}
+                  onClick={() => setFavorites((all) => all.includes(index) ? all.filter((item) => item !== index) : [...all, index])}
+                >
+                  <Heart size={19} fill={favorites.includes(index) ? "currentColor" : "none"} strokeWidth={1.3} />
+                </button>
+                <button className="quick-add" onClick={() => addToCart(product.name)}>
+                  Ajouter au panier
+                </button>
+              </div>
+              <div className="product-info">
+                <div>
+                  <h3>{product.name}</h3>
+                  <p>{product.detail}</p>
+                </div>
+                <span>{product.price}</span>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      <section id="collection" className="story">
+        <div className="story-image" />
+        <motion.div
+          className="story-card"
+          initial={{ opacity: 0, x: 32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.8 }}
+        >
+          <p className="eyebrow dark">La matière d’abord</p>
+          <h2>Le lin, dans sa plus belle nature.</h2>
+          <p>
+            Cultivé en Europe et lavé dans nos ateliers, notre lin révèle un toucher souple,
+            une texture vivante et une élégance naturellement imparfaite.
+          </p>
+          <a className="text-link" href="#nouveautes">Explorer la collection en lin <ArrowRight size={16} /></a>
+        </motion.div>
+      </section>
+
+      <section id="maison" className="categories section-pad">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow dark">Pièce par pièce</p>
+            <h2>Habiter autrement</h2>
+          </div>
+        </div>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <a href="#nouveautes" className="category-card" key={category.title}>
+              <img src={category.image} alt="" />
+              <div className="category-copy">
+                <p>{category.eyebrow}</p>
+                <h3>{category.title}</h3>
+                <span>Découvrir <ArrowRight size={16} /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="services">
+        <div><span>01</span><h3>Livraison offerte</h3><p>Dès 100 € en Belgique et en France</p></div>
+        <div><span>02</span><h3>Matières choisies</h3><p>Naturelles, durables et certifiées</p></div>
+        <div><span>03</span><h3>Conseil personnel</h3><p>Une équipe à votre écoute</p></div>
+      </section>
+
+      <section className="newsletter">
+        <p className="eyebrow">La lettre Koom</p>
+        <h2>Des histoires pour<br />mieux habiter.</h2>
+        <form onSubmit={(event) => { event.preventDefault(); setAnnouncement("Merci, bienvenue chez Koom Home"); }}>
+          <label className="sr-only" htmlFor="email">Votre adresse e-mail</label>
+          <input id="email" type="email" placeholder="Votre adresse e-mail" required />
+          <button type="submit" aria-label="S’inscrire à la newsletter"><ArrowRight size={19} /></button>
+        </form>
+        <p className="privacy">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
+      </section>
+
+      <footer>
+        <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
+        <div className="footer-grid">
+          <div><h4>Collections</h4><a href="#">Chambre</a><a href="#">Bain</a><a href="#">Maison</a><a href="#">Nouveautés</a></div>
+          <div><h4>Aide</h4><a href="#">Livraison & retours</a><a href="#">Guide des tailles</a><a href="#">Entretien</a><a href="#">Nous contacter</a></div>
+          <div><h4>À propos</h4><a href="#">Notre histoire</a><a href="#">Nos matières</a><a href="#">Journal</a><a href="#">Nos engagements</a></div>
+          <div><h4>Nous suivre</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
+        </div>
+        <div className="footer-bottom"><span>© 2026 Koom Home</span><span>Conditions · Confidentialité · Cookies</span><span>Belgique / EUR</span></div>
+      </footer>
+
+      <AnimatePresence>
+        {(menuOpen || searchOpen || cartOpen) && (
+          <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { setMenuOpen(false); setSearchOpen(false); setCartOpen(false); }} />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.aside className="drawer menu-drawer" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ ease: [0.22, 1, 0.36, 1] }}>
+            <button className="close" onClick={() => setMenuOpen(false)} aria-label="Fermer"><X /></button>
+            <a href="#nouveautes" onClick={() => setMenuOpen(false)}>Nouveautés</a>
+            <a href="#collection" onClick={() => setMenuOpen(false)}>Chambre</a>
+            <a href="#collection" onClick={() => setMenuOpen(false)}>Bain</a>
+            <a href="#maison" onClick={() => setMenuOpen(false)}>Maison</a>
+            <div className="drawer-foot">Koom Home · Bruxelles</div>
+          </motion.aside>
+        )}
+        {searchOpen && (
+          <motion.div className="search-panel" initial={{ y: "-100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }}>
+            <button className="close" onClick={() => setSearchOpen(false)} aria-label="Fermer"><X /></button>
+            <p className="eyebrow dark">Que recherchez-vous ?</p>
+            <div className="search-line"><input autoFocus placeholder="Lin, housse, serviette…" /><Search size={28} strokeWidth={1.2} /></div>
+            <p className="search-suggestions">Recherches populaires : <span>parure</span> <span>lin lavé</span> <span>plaid</span></p>
+          </motion.div>
+        )}
+        {cartOpen && (
+          <motion.aside className="drawer cart-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ ease: [0.22, 1, 0.36, 1] }}>
+            <button className="close" onClick={() => setCartOpen(false)} aria-label="Fermer"><X /></button>
+            <div className="drawer-title"><p className="eyebrow dark">Votre sélection</p><h2>Panier <span>{cartCount}</span></h2></div>
+            {cartCount === 0 ? (
+              <div className="empty-cart"><ShoppingBag size={34} strokeWidth={1} /><p>Votre panier attend ses essentiels.</p><button onClick={() => setCartOpen(false)}>Découvrir la collection</button></div>
+            ) : (
+              <div className="cart-content">
+                <div className="cart-line"><img src={products[0].image} alt="" /><div><h3>Parure Nuage</h3><p>Percale de coton · Ivoire</p><div className="quantity"><Minus size={14}/><span>{cartCount}</span><Plus size={14}/></div></div><strong>{cartCount * 149} €</strong></div>
+                <div className="cart-total"><span>Sous-total</span><strong>{cartCount * 149} €</strong></div>
+                <button className="checkout">Commander</button>
+              </div>
+            )}
+          </motion.aside>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}
