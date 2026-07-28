@@ -77,6 +77,7 @@ export default function Home() {
           <a href="#collection">Chambre</a>
           <a href="#collection">Bain</a>
           <a href="#maison">Maison</a>
+          <Link href="/carte-cadeau" className="gift-nav">Carte cadeau <span>✦</span></Link>
         </nav>
         <a href="#" className="brand" aria-label="Koom Home, accueil">
           KOOM <span>HOME</span>
@@ -292,7 +293,7 @@ export default function Home() {
               <div className="cart-content">
                 <div className="cart-line"><img src={products[0].images[0]} alt="" /><div><h3>{products[0].name}</h3><p>{products[0].detail}</p><div className="quantity"><Minus size={14}/><span>{cartCount}</span><Plus size={14}/></div></div><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
                 <div className="cart-total"><span>Sous-total</span><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
-                <button className="checkout">Commander</button>
+                <Link href="/checkout" className="checkout checkout-link">Commander</Link>
               </div>
             )}
           </motion.aside>

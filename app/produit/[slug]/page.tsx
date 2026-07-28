@@ -27,6 +27,7 @@ export default function CatalogProductPage() {
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
         <div className="header-actions">
+          <Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link>
           <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
           <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span></button>
         </div>
@@ -122,7 +123,7 @@ export default function CatalogProductPage() {
             <button className="close" onClick={() => setCartOpen(false)} aria-label="Fermer"><X/></button>
             <div className="cart-success"><span><Check/></span><p className="eyebrow dark">Ajouté à votre sélection</p><h2>Une belle maison<br/>se prépare.</h2></div>
             <div className="cart-line detail-cart"><img src={product.images[0]} alt=""/><div><h3>{product.name}</h3><p>{choice}</p><p>Quantité : {quantity}</p></div><strong>{money(unitPrice * quantity)}</strong></div>
-            <button className="checkout">Voir le panier · {money(unitPrice * quantity)}</button>
+            <Link href="/checkout" className="checkout checkout-link">Voir le panier · {money(unitPrice * quantity)}</Link>
             <button className="continue" onClick={() => setCartOpen(false)}>Continuer mes achats <ArrowRight size={15}/></button>
           </motion.aside>
         </>}
