@@ -306,58 +306,58 @@ for (const product of catalog) {
 
 const completedAiGalleries: Record<string, string[]> = {
   "housse-motif-rosee-verte-elegance": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-motif-rosee-verte-elegance/0${number}.png`,
+    (number) => `/editorial-products/housse-motif-rosee-verte-elegance/0${number}.webp`,
   ),
   "housse-motif-eclat-rose": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-motif-eclat-rose/0${number}.png`,
+    (number) => `/editorial-products/housse-motif-eclat-rose/0${number}.webp`,
   ),
   "housse-de-couette-motif-rosaces-elegance-classique": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-de-couette-motif-rosaces-elegance-classique/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-rosaces-elegance-classique/0${number}.webp`,
   ),
   "housse-de-couette-motif-geometrie-bleu-moderne": [1, 2, 3].map(
-    (number) => `/editorial-products/housse-de-couette-motif-geometrie-bleu-moderne/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-geometrie-bleu-moderne/0${number}.webp`,
   ),
   "housse-motif-tulipe-douceur-rosee": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-motif-tulipe-douceur-rosee/0${number}.png`,
+    (number) => `/editorial-products/housse-motif-tulipe-douceur-rosee/0${number}.webp`,
   ),
   "brume-lilas": [1, 2, 3, 4, 5].map(
-    (number) => `/editorial-products/brume-lilas/0${number}.png`,
+    (number) => `/editorial-products/brume-lilas/0${number}.webp`,
   ),
   "feline-rosee": [1, 2, 3, 4, 5].map(
-    (number) => `/editorial-products/feline-rosee/0${number}.png`,
+    (number) => `/editorial-products/feline-rosee/0${number}.webp`,
   ),
   "coussin-losanges-jaune": [1, 2, 3].map(
-    (number) => `/editorial-products/coussin-losanges-jaune/0${number}.png`,
+    (number) => `/editorial-products/coussin-losanges-jaune/0${number}.webp`,
   ),
   "coussin-raye-camel-pompons": [1, 2].map(
-    (number) => `/editorial-products/coussin-raye-camel-pompons/0${number}.png`,
+    (number) => `/editorial-products/coussin-raye-camel-pompons/0${number}.webp`,
   ),
   "coussin-raye-noir-ecru-pompons": [1, 2].map(
-    (number) => `/editorial-products/coussin-raye-noir-ecru-pompons/0${number}.png`,
+    (number) => `/editorial-products/coussin-raye-noir-ecru-pompons/0${number}.webp`,
   ),
   "coussin-rectangulaire-losanges-jaune-pompons": [1, 2].map(
-    (number) => `/editorial-products/coussin-rectangulaire-losanges-jaune-pompons/0${number}.png`,
+    (number) => `/editorial-products/coussin-rectangulaire-losanges-jaune-pompons/0${number}.webp`,
   ),
   "coussin-tufte-ecru-pompons": [1, 2].map(
-    (number) => `/editorial-products/coussin-tufte-ecru-pompons/0${number}.png`,
+    (number) => `/editorial-products/coussin-tufte-ecru-pompons/0${number}.webp`,
   ),
   "housse-motif-carre-doux": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-motif-carre-doux/0${number}.png`,
+    (number) => `/editorial-products/housse-motif-carre-doux/0${number}.webp`,
   ),
   "housse-motif-brume": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-motif-brume/0${number}.png`,
+    (number) => `/editorial-products/housse-motif-brume/0${number}.webp`,
   ),
   "housse-de-couette-motif-nuit-etoilee-bleu-reve": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-de-couette-motif-nuit-etoilee-bleu-reve/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-nuit-etoilee-bleu-reve/0${number}.webp`,
   ),
   "housse-de-couette-motif-roses-rayures-elegantes": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-de-couette-motif-roses-rayures-elegantes/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-roses-rayures-elegantes/0${number}.webp`,
   ),
   "housse-de-couette-motif-coeurs-passion-coloree": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-de-couette-motif-coeurs-passion-coloree/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-coeurs-passion-coloree/0${number}.webp`,
   ),
   "housse-de-couette-motif-fleurs-ciel-doux": [1, 2, 3, 4].map(
-    (number) => `/editorial-products/housse-de-couette-motif-fleurs-ciel-doux/0${number}.png`,
+    (number) => `/editorial-products/housse-de-couette-motif-fleurs-ciel-doux/0${number}.webp`,
   ),
 };
 
