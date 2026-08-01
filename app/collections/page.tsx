@@ -38,7 +38,7 @@ export default function CollectionsPage() {
         <img src="/koom-collection-products-v2.png" alt="La collection Koom Home assortie dans une chambre"/>
         <Link href="/produit/housse-motif-harmonie-florale-rose" className="shop-spot spot-duvet" aria-label="Découvrir la housse de couette florale"><i/><span>Housse florale</span></Link>
         <Link href="/produit/serviette-de-bain-coton-eponge" className="shop-spot spot-towels" aria-label="Découvrir les serviettes en coton"><i/><span>Serviettes coton</span></Link>
-        <Link href="/produit/coussin-texture-beige-ocre" className="shop-spot spot-cushion" aria-label="Découvrir le coussin décoratif"><i/><span>Coussin texture</span></Link>
+        <Link href="/produit/coussin-texture-raye-noir-terracotta" className="shop-spot spot-cushion" aria-label="Découvrir le coussin rayé noir et terracotta"><i/><span>Coussin rayé</span></Link>
         <span className="shop-room-label">Découvrir les pièces</span>
       </section>
 
