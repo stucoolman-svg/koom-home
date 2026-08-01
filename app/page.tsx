@@ -87,7 +87,7 @@ export default function Home() {
           <button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}>
             <Search size={20} strokeWidth={1.45} />
           </button>
-          <Link href="/compte" className="icon-button desktop-icon" aria-label="Mon compte">
+          <Link href="/login" className="icon-button desktop-icon" aria-label="Connexion">
             <UserRound size={20} strokeWidth={1.45} />
           </Link>
           <button className="icon-button bag-button" aria-label={`Panier, ${cartCount} articles`} onClick={() => setCartOpen(true)}>

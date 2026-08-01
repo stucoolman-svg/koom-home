@@ -56,7 +56,7 @@ export default function CatalogProductPage() {
         <div className="header-actions">
           <Link href="/contact" className="contact-header-link">Nous contacter</Link>
           <Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link>
-          <Link href="/compte" className="icon-button" aria-label="Mon compte"><UserRound size={19} strokeWidth={1.4}/></Link>
+          <Link href="/login" className="icon-button" aria-label="Connexion"><UserRound size={19} strokeWidth={1.4}/></Link>
           <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
           <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span></button>
         </div>
