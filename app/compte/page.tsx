@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -200,15 +200,21 @@ function CardModal({ close, save }: { close: () => void; save: (digits: string) 
 }
 
 function GiftCards() {
+  const [balance,setBalance]=useState(0); const [code,setCode]=useState(""); const [notice,setNotice]=useState("");
+  const refresh=()=>fetch("/api/wallet?email=amelie@exemple.be").then(r=>r.json()).then(data=>setBalance(Number(data.balance||0))).catch(()=>{});
+  useEffect(refresh,[]);
+  const redeem=async()=>{setNotice("");const response=await fetch("/api/wallet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"redeem",code,email:"amelie@exemple.be"})});const data=await response.json();if(!response.ok)return setNotice(data.error||"Carte invalide.");setCode("");await refresh();setNotice("Carte ajoutée à votre solde Koom.");};
   return (
-    <AccountSection eyebrow="Cartes cadeau" title="Vos attentions Koom Home.">
+    <AccountSection eyebrow="Cartes cadeau" title="Votre solde Koom Home.">
       <div className="account-gift-grid">
-        <article className="account-gift-card"><span>KOOM HOME</span><strong>75 EUR</strong><small>KH-GIFT-8172 · actif</small></article>
+        <article className="account-gift-card wallet-card"><span>SOLDE DISPONIBLE</span><strong>{money(balance)}</strong><small>Utilisable en une ou plusieurs fois</small></article>
         <div className="account-mini-panel gift">
           <Gift size={24}/>
-          <h3>Offrir une chambre plus douce.</h3>
-          <p>Choisissez un montant, ajoutez un message, et la carte est prete a envoyer.</p>
-          <Link href="/carte-cadeau">Creer une carte cadeau</Link>
+          <h3>Ajouter une carte cadeau.</h3>
+          <p>Saisissez son code : son montant rejoint immédiatement votre solde.</p>
+          <div className="gift-redeem"><input value={code} onChange={event=>setCode(event.target.value.toUpperCase())} placeholder="KH-GIFT-0000"/><button onClick={redeem} disabled={!code.trim()}>Ajouter</button></div>
+          {notice&&<small className="gift-notice">{notice}</small>}
+          <Link href="/carte-cadeau">Offrir une carte cadeau</Link>
         </div>
       </div>
     </AccountSection>
