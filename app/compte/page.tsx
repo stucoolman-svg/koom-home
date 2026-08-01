@@ -8,6 +8,8 @@ import {
   Bell,
   Check,
   CreditCard,
+  Download,
+  FileText,
   Gift,
   Heart,
   KeyRound,
@@ -19,6 +21,7 @@ import {
   ShieldCheck,
   Truck,
   UserRound,
+  X,
 } from "lucide-react";
 import { catalog, money } from "../catalog";
 
@@ -125,6 +128,7 @@ function Overview({ setTab }: { setTab: (tab: string) => void }) {
 }
 
 function Orders() {
+  const [selected, setSelected] = useState<(typeof orders)[number] | null>(null);
   return (
     <AccountSection eyebrow="Vos achats" title="Chaque commande, lisible en un instant.">
       <div className="order-list">
@@ -138,11 +142,12 @@ function Orders() {
               <div className="account-track">{steps.map((step, index) => <i key={step} className={index < order.step ? "done" : ""}/>)}</div>
             </div>
             <strong>{money(order.total)}</strong>
-            <button>Details <ArrowRight size={13}/></button>
+            <button onClick={() => setSelected(order)}>Details <ArrowRight size={13}/></button>
           </div>
         ))}
       </div>
       <div className="account-help-strip"><Truck/><p>Besoin d'un retour ou d'un changement d'adresse ? Le service client peut reprendre le relais depuis chaque commande.</p></div>
+      {selected && <OrderModal order={selected} close={() => setSelected(null)} />}
     </AccountSection>
   );
 }
@@ -176,14 +181,22 @@ function Addresses() {
 }
 
 function Payments() {
+  const [adding, setAdding] = useState(false);
+  const [card, setCard] = useState("Visa se terminant par 4821");
   return (
     <AccountSection eyebrow="Paiement" title="Vos moyens de paiement restent bien ranges.">
       <div className="payment-grid">
-        <article className="payment-card"><CreditCard/><span>Carte principale</span><h3>Visa se terminant par 4821</h3><p>Expire 08/28 · utilisee pour les commandes rapides</p><button>Mettre a jour</button></article>
-        <article className="payment-card muted"><ShieldCheck/><span>Protection</span><h3>Paiement securise</h3><p>Aucune donnee complete de carte n'est visible dans votre espace client.</p><button>Ajouter une carte</button></article>
+        <article className="payment-card"><CreditCard/><span>Carte principale</span><h3>{card}</h3><p>Expire 08/28 · utilisee pour les commandes rapides</p><button onClick={() => setAdding(true)}>Mettre a jour</button></article>
+        <article className="payment-card muted"><ShieldCheck/><span>Protection</span><h3>Paiement securise</h3><p>Aucune donnee complete de carte n'est visible dans votre espace client.</p><button onClick={() => setAdding(true)}>Ajouter une carte</button></article>
       </div>
+      {adding && <CardModal close={() => setAdding(false)} save={(digits) => { setCard(`Carte se terminant par ${digits}`); setAdding(false); }} />}
     </AccountSection>
   );
+}
+
+function CardModal({ close, save }: { close: () => void; save: (digits: string) => void }) {
+  const [number, setNumber] = useState("");
+  return <div className="account-modal-backdrop" onClick={close}><form className="account-card-modal" onClick={(event) => event.stopPropagation()} onSubmit={(event) => { event.preventDefault(); save(number.slice(-4).padStart(4, "0")); }}><button type="button" className="modal-close" onClick={close}><X size={18}/></button><p className="eyebrow dark">Paiement securise</p><h2>Ajoutez une carte<br/><em>en douceur.</em></h2><label>Numero de carte<input required inputMode="numeric" minLength={12} value={number} onChange={(event) => setNumber(event.target.value.replace(/\D/g, ""))} placeholder="0000 0000 0000 0000"/></label><div className="card-form-row"><label>Expiration<input required placeholder="MM / AA"/></label><label>CVC<input required inputMode="numeric" placeholder="123"/></label></div><button className="card-save" type="submit"><ShieldCheck size={16}/> Enregistrer ma carte</button><small>Aucune donnee bancaire n'est envoyee ni stockee dans cette demonstration.</small></form></div>;
 }
 
 function GiftCards() {
@@ -245,4 +258,12 @@ function AccountTitle({ eyebrow, title, number }: { eyebrow: string; title: Reac
 
 function AccountSection({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
   return <><AccountTitle eyebrow={eyebrow} title={title}/>{children}</>;
+}
+
+function OrderModal({ order, close }: { order: (typeof orders)[number]; close: () => void }) {
+  const invoice = () => {
+    const page = `<!doctype html><html><head><title>Facture ${order.id}</title><style>body{margin:0;background:#f4f0e8;color:#29221d;font-family:Arial}.sheet{max-width:760px;margin:auto;padding:58px}.top{display:flex;justify-content:space-between;border-bottom:1px solid #d4c5b5;padding-bottom:35px}.brand{font:27px Georgia;letter-spacing:4px}.tag{color:#9a604b;font-size:10px;letter-spacing:2px}.title{font:48px Georgia;margin:52px 0 12px}.row{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #dfd4c9}.total{margin-top:32px;padding:25px;border-radius:26px;background:#3a2d24;color:white;font:28px Georgia}.note{margin-top:45px;color:#776d64;font-size:12px;line-height:1.6}</style></head><body><main class="sheet"><header class="top"><b class="brand">KOOM HOME</b><span class="tag">FACTURE ${order.id}</span></header><h1 class="title">Merci pour votre<br>maison.</h1><p>Commande du ${order.date}<br>Livraison ${order.delivery}</p><div class="row"><span><b>${order.product.name}</b><br><small>Quantite 1</small></span><b>${money(order.total)}</b></div><div class="row"><span>Livraison</span><span>Offerte</span></div><div class="total">Total regle <span style="float:right">${money(order.total)}</span></div><p class="note">Koom Home, Bruxelles<br>Une maison qui vous ressemble.</p></main></body></html>`;
+    const win = window.open("", "_blank"); if (win) { win.document.write(page); win.document.close(); win.print(); }
+  };
+  return <div className="account-modal-backdrop" onClick={close}><article className="account-order-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={close}><X size={18}/></button><p className="eyebrow dark">Commande {order.id}</p><h2>{order.product.name}</h2><img src={order.product.images[0]} alt=""/><div className="modal-order-meta"><span>Statut <b>{order.status}</b></span><span>Livraison <b>{order.delivery}</b></span><span>Total <b>{money(order.total)}</b></span></div><div className="invoice-callout"><FileText/><div><strong>Votre facture Koom Home</strong><p>Prete a etre enregistree au format PDF.</p></div><button onClick={invoice}><Download size={15}/> Facture PDF</button></div></article></div>;
 }

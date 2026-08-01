@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Eye, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "create">("login");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSubmitted(true); };
 
   return (
     <main className="login-page">
@@ -23,6 +25,7 @@ export default function LoginPage() {
             <h1>Retrouvez vos douceurs.</h1>
             <span>Commandes, favoris, adresses et cartes cadeau, rassembles dans un compte calme.</span>
           </div>
+          <div className="login-art-stamp"><span>01</span><p>La maison<br/>se choisit.</p></div>
         </div>
 
         <div className="login-panel">
@@ -36,7 +39,7 @@ export default function LoginPage() {
             <h2>{mode === "login" ? "Connectez-vous a votre espace." : "Creez votre compte maison."}</h2>
           </div>
 
-          <form className="login-form" onSubmit={(event) => event.preventDefault()}>
+          <form className="login-form" onSubmit={submit}>
             {mode === "create" && (
               <label><span>Nom complet</span><input type="text" placeholder="Amelie Martin" autoComplete="name" required/></label>
             )}
@@ -46,10 +49,12 @@ export default function LoginPage() {
               <label><input type="checkbox" defaultChecked/> <span>Rester connecte</span></label>
               <a href="#">Mot de passe oublie ?</a>
             </div>
-            <Link href="/compte" className="login-submit">
+            <button type="submit" className="login-submit">
               {mode === "login" ? "Entrer dans mon compte" : "Creer mon compte"} <ArrowRight size={17}/>
-            </Link>
+            </button>
           </form>
+
+          {submitted && <div className="login-success"><ShieldCheck size={17}/><span>Parfait. Votre espace Koom Home est pret.</span><Link href="/compte">Ouvrir mon compte <ArrowRight size={14}/></Link></div>}
 
           <div className="login-assurance">
             <ShieldCheck size={18}/>
