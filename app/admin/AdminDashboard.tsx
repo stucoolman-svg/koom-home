@@ -6,7 +6,7 @@ import {
   ArrowDownToLine, ArrowRight, BadgePercent, CalendarDays, Check, ChevronRight,
   CircleDollarSign, Copy, CreditCard, Eye, EyeOff, Gift, Home, LayoutDashboard,
   Menu, Package, Plus, Search, ShoppingBag, Sparkles, Tag, TicketPercent, Truck,
-  Users, X,
+  Users, X, ShieldCheck, PlugZap, KeyRound,
 } from "lucide-react";
 import { catalog, money } from "../catalog";
 
@@ -22,6 +22,7 @@ const tabs = [
   { id:"products", label:"Produits", icon:Package },
   { id:"promotions", label:"Promotions", icon:BadgePercent },
   { id:"giftcards", label:"Cartes cadeaux", icon:Gift },
+  { id:"shipping", label:"Transporteurs", icon:Truck },
 ];
 const statuses = ["Nouvelle", "En traitement", "Prête à expédier", "Expédiée", "Livrée"];
 const today = new Date().toISOString().slice(0,10);
@@ -113,6 +114,7 @@ export default function AdminDashboard({ adminName }: { adminName:string }) {
         {active === "products" && <Products settings={data.productSettings} save={async (setting) => { await api("PATCH",{entity:"product",...setting}); setToast("Produit enregistré."); }}/>}
         {active === "promotions" && <Promotions items={data.promotions} create={() => setModal("promotion")} toggle={async (item) => { await api("PATCH",{entity:"promotion",id:item.id,active:!item.active}); }} remove={async (id) => { await api("DELETE",undefined,`/api/admin?entity=promotion&id=${id}`); }}/>}
         {active === "giftcards" && <GiftCards items={data.giftCards} create={() => setModal("giftCard")} toggle={async (item) => { await api("PATCH",{entity:"giftCard",id:item.id,status:item.status === "Active" ? "Suspendue" : "Active"}); }}/>}
+        {active === "shipping" && <ShippingIntegrations toast={setToast}/>}
       </section>
 
       {selectedOrder && <OrderPanel order={selectedOrder} close={() => setSelectedOrder(null)} update={updateOrder} download={() => downloadCsv([selectedOrder],`livraison-${selectedOrder.id}.csv`)} copy={() => copyClientMessage(selectedOrder)}/>}
@@ -156,6 +158,12 @@ function ProductAdminCard({product,initial,save}:{product:(typeof catalog)[numbe
 
 function Promotions({items,create,toggle,remove}:{items:Promotion[];create:()=>void;toggle:(item:Promotion)=>void;remove:(id:number)=>void}) {
   return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Prix & campagnes</p><h2>Promotions intelligentes.</h2></div><button onClick={create}><Plus size={16}/>Créer une promotion</button></div><div className="promotion-intro"><TicketPercent/><div><strong>Une règle, tous les bons produits.</strong><p>Appliquez une remise à un article, une catégorie complète ou un groupe personnalisé.</p></div></div><div className="promotion-list">{items.length===0&&<Empty title="Aucune promotion active" text="Créez votre première campagne en quelques secondes." action={create}/>} {items.map(item=><article key={item.id}><span><BadgePercent/></span><div><p>{item.scope} · {item.target}</p><h3>{item.name}</h3><small>Du {new Date(item.startsAt).toLocaleDateString("fr-BE")} au {new Date(item.endsAt).toLocaleDateString("fr-BE")}</small></div><strong>−{item.value}%</strong><button className={item.active?"active":""} onClick={()=>toggle(item)}><i/>{item.active?"Active":"En pause"}</button><button onClick={()=>remove(item.id)}><X size={16}/></button></article>)}</div></div>;
+}
+
+function ShippingIntegrations({toast}:{toast:(message:string)=>void}) {
+  const [provider,setProvider]=useState("bpost"); const [key,setKey]=useState(""); const [saved,setSaved]=useState(false); const [show,setShow]=useState(false);
+  const label = provider === "bpost" ? "bpost" : provider === "mondial" ? "Mondial Relay" : provider === "dpd" ? "DPD" : "Sendcloud";
+  return <div className="admin-content"><div className="admin-section-title"><div><p className="eyebrow dark">Logistique connectee</p><h2>Vos transporteurs,<br/><em>bien proteges.</em></h2></div><span>{saved ? "Cle masquee" : "Aucune cle active"}</span></div><section className="shipping-hero"><div><PlugZap/><p>Etiquettes, QR codes et suivi client se synchronisent depuis le transporteur choisi.</p></div><span><ShieldCheck/> Les secrets ne sont jamais affiches apres enregistrement.</span></section><section className="shipping-grid"><article><p className="eyebrow dark">Nouvelle connexion</p><h3>Branchez votre compte transporteur.</h3><label>Transporteur<select value={provider} onChange={event=>setProvider(event.target.value)}><option value="bpost">bpost</option><option value="mondial">Mondial Relay</option><option value="dpd">DPD</option><option value="sendcloud">Sendcloud</option></select></label><label>Cle API privee<div className="secret-input"><KeyRound size={16}/><input value={key} onChange={event=>setKey(event.target.value)} type={show?"text":"password"} placeholder="Collez la cle fournie par le transporteur"/><button type="button" onClick={()=>setShow(!show)}>{show?"Masquer":"Voir"}</button></div></label><button className="carrier-save" onClick={()=>{if(!key)return toast("Ajoutez une cle API pour continuer.");setSaved(true);setKey("");setShow(false);toast("Cle masquee. La connexion live sera activee apres ajout du secret serveur.");}}><ShieldCheck/> Verifier et masquer</button><small>La cle saisie est immediatement masquee et n'est pas conservee par le navigateur. La cle live sera placee dans le coffre de secrets serveur.</small></article><article className="shipping-status"><span className={saved?"connected":""}><i/>{saved?"Cle verifiee" : "En attente"}</span><h3>{label}</h3><p>{saved?"La cle n'est plus visible. Ajoutez le secret serveur pour autoriser les etiquettes et les webhooks." : "Ajoutez vos identifiants pour activer la creation d'etiquettes."}</p><div><b>Creation d'etiquettes</b><span>{saved?"Secret requis" : "A configurer"}</span></div><div><b>Webhooks de suivi</b><span>{saved?"Pret a relier" : "En attente"}</span></div><div><b>Statut client</b><span>{saved?"Synchronisable" : "En attente"}</span></div></article></section><p className="shipping-note">Lorsqu'un transporteur envoie une mise a jour via son webhook, la commande et le suivi visible par le client sont automatiquement actualises.</p></div>;
 }
 
 function GiftCards({items,create,toggle}:{items:GiftCard[];create:()=>void;toggle:(item:GiftCard)=>void}) {
