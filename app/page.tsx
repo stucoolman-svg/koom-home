@@ -276,6 +276,7 @@ export default function Home() {
             <Link href="/collections?categorie=Salon" onClick={() => setMenuOpen(false)}>Salon</Link>
             <Link href="/carte-cadeau" onClick={() => setMenuOpen(false)}>Carte cadeau</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)}>Nous contacter</Link>
+            <Link href="/login" className="drawer-account" onClick={() => setMenuOpen(false)}><UserRound size={18}/> Mon compte <ArrowRight size={16}/></Link>
             <div className="drawer-foot">Koom Home · Bruxelles</div>
           </motion.aside>
         )}
