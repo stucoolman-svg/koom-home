@@ -8,7 +8,11 @@ export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "create">("login");
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSubmitted(true); };
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitted(true);
+    window.location.assign("/compte");
+  };
 
   return (
     <main className="login-page">
