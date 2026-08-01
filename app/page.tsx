@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { catalog, money } from "./catalog";
+import { addCartItem, useCart } from "./cart";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -41,7 +42,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
+  const cart = useCart();
   const [favorites, setFavorites] = useState<number[]>([]);
   const [announcement, setAnnouncement] = useState("Livraison offerte dès 100 €");
 
@@ -55,7 +56,7 @@ export default function Home() {
   }, []);
 
   const addToCart = (name: string) => {
-    setCartCount((count) => count + 1);
+    const product=products.find(item=>item.name===name);if(product)addCartItem({slug:product.slug,name:product.name,image:product.images[0],detail:product.detail,choice:product.sizes[0],price:product.salePrice??product.price,quantity:1});
     setAnnouncement(`${name} ajouté au panier`);
     setCartOpen(true);
   };
@@ -90,9 +91,9 @@ export default function Home() {
           <Link href="/login" className="icon-button desktop-icon" aria-label="Connexion">
             <UserRound size={20} strokeWidth={1.45} />
           </Link>
-          <button className="icon-button bag-button" aria-label={`Panier, ${cartCount} articles`} onClick={() => setCartOpen(true)}>
+          <button className="icon-button bag-button" aria-label={`Panier, ${cart.count} articles`} onClick={() => setCartOpen(true)}>
             <ShoppingBag size={20} strokeWidth={1.45} />
-            <span>{cartCount}</span>
+            <span>{cart.count}</span>
           </button>
         </div>
       </header>
@@ -291,13 +292,13 @@ export default function Home() {
         {cartOpen && (
           <motion.aside className="drawer cart-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ ease: [0.22, 1, 0.36, 1] }}>
             <button className="close" onClick={() => setCartOpen(false)} aria-label="Fermer"><X /></button>
-            <div className="drawer-title"><p className="eyebrow dark">Votre sélection</p><h2>Panier <span>{cartCount}</span></h2></div>
-            {cartCount === 0 ? (
+            <div className="drawer-title"><p className="eyebrow dark">Votre sélection</p><h2>Panier <span>{cart.count}</span></h2></div>
+            {cart.count === 0 ? (
               <div className="empty-cart"><ShoppingBag size={34} strokeWidth={1} /><p>Votre panier attend ses essentiels.</p><button onClick={() => setCartOpen(false)}>Découvrir la collection</button></div>
             ) : (
               <div className="cart-content">
-                <div className="cart-line"><img src={products[0].images[0]} alt="" /><div><h3>{products[0].name}</h3><p>{products[0].detail}</p><div className="quantity"><Minus size={14}/><span>{cartCount}</span><Plus size={14}/></div></div><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
-                <div className="cart-total"><span>Sous-total</span><strong>{money(cartCount * (products[0].salePrice ?? products[0].price))}</strong></div>
+                <div className="cart-items-list">{cart.items.map(item=><div className="cart-line" key={`${item.slug}-${item.choice}`}><img src={item.image} alt=""/><div><h3>{item.name}</h3><p>{item.choice}</p><div className="quantity"><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity-1)}><Minus size={14}/></button><span>{item.quantity}</span><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity+1)}><Plus size={14}/></button></div></div><strong>{money(item.price*item.quantity)}</strong></div>)}</div>
+                <div className="cart-total"><span>Sous-total</span><strong>{money(cart.total)}</strong></div>
                 <Link href="/checkout" className="checkout checkout-link">Commander</Link>
               </div>
             )}

@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Heart, Maximize2, Menu, Minus, Plus, Search, ShoppingBag, UserRound, X, ZoomIn, ZoomOut } from "lucide-react";
 import { catalog, money } from "../../catalog";
+import { addCartItem, useCart } from "../../cart";
 
 export default function CatalogProductPage() {
   const params = useParams<{ slug: string }>();
@@ -18,6 +19,7 @@ export default function CatalogProductPage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [open, setOpen] = useState("details");
+  const cart = useCart();
   const unitPrice = product.salePrice ?? product.price;
   const humanDescription = product.category.includes("Chambre")
     ? "Une parure qui donne du relief à la chambre sans en faire trop. Douce au toucher, simple à vivre et assez belle pour donner envie de refaire le lit chaque matin."
@@ -58,7 +60,7 @@ export default function CatalogProductPage() {
           <Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link>
           <Link href="/login" className="icon-button" aria-label="Connexion"><UserRound size={19} strokeWidth={1.4}/></Link>
           <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
-          <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span></button>
+          <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}><ShoppingBag size={19} strokeWidth={1.4}/><span>{cart.count}</span></button>
         </div>
       </header>
 
@@ -114,7 +116,7 @@ export default function CatalogProductPage() {
 
           <div className="buy-row">
             <div className="quantity-picker"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Retirer"><Minus size={14}/></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)} aria-label="Ajouter"><Plus size={14}/></button></div>
-            <button className="add-main" onClick={() => setCartOpen(true)}><span>Ajouter au panier</span><span>{money(unitPrice * quantity)}</span></button>
+            <button className="add-main" onClick={() => {addCartItem({slug:product.slug,name:product.name,image:product.images[0],detail:product.detail,choice,price:unitPrice,quantity});setCartOpen(true);}}><span>Ajouter au panier</span><span>{money(unitPrice * quantity)}</span></button>
           </div>
           <p className="stock-line"><i/><span>En stock · expédition sous 24–48 h</span></p>
 
@@ -172,8 +174,8 @@ export default function CatalogProductPage() {
           <motion.aside className="drawer cart-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}>
             <button className="close" onClick={() => setCartOpen(false)} aria-label="Fermer"><X/></button>
             <div className="cart-success"><span><Check/></span><p className="eyebrow dark">Ajouté à votre sélection</p><h2>Une belle maison<br/>se prépare.</h2></div>
-            <div className="cart-line detail-cart"><img src={product.images[0]} alt=""/><div><h3>{product.name}</h3><p>{choice}</p><p>Quantité : {quantity}</p></div><strong>{money(unitPrice * quantity)}</strong></div>
-            <Link href="/checkout" className="checkout checkout-link">Voir le panier · {money(unitPrice * quantity)}</Link>
+            <div className="cart-items-list">{cart.items.map(item=><div className="cart-line detail-cart" key={`${item.slug}-${item.choice}`}><img src={item.image} alt=""/><div><h3>{item.name}</h3><p>{item.choice}</p><div className="cart-qty"><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity-1)}><Minus size={12}/></button><span>{item.quantity}</span><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity+1)}><Plus size={12}/></button></div></div><strong>{money(item.price*item.quantity)}</strong></div>)}</div>
+            <Link href="/checkout" className="checkout checkout-link">Voir le panier · {money(cart.total)}</Link>
             <button className="continue" onClick={() => setCartOpen(false)}>Continuer mes achats <ArrowRight size={15}/></button>
           </motion.aside>
         </>}

@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Check, ChevronDown, CreditCard, LockKeyhole, ShieldCheck } from "lucide-react";
 import { catalog, money } from "../catalog";
+import { useCart } from "../cart";
 
 export default function CheckoutPage() {
   const query = useSearchParams();
   const gift = Number(query.get("gift") || 0);
   const product = catalog[0];
-  const total = gift || (product.salePrice ?? product.price);
+  const cart = useCart();
+  const total = gift || cart.total || (product.salePrice ?? product.price);
   const [paid, setPaid] = useState(false);
   const [method, setMethod] = useState<"card"|"bancontact"|"paypal"|"balance">("card");
   const [balance, setBalance] = useState(0);
@@ -58,7 +60,7 @@ export default function CheckoutPage() {
         <aside className="order-summary">
           <p className="eyebrow dark">Votre commande</p>
           <h2>Un choix<br/><em>qui fait du bien.</em></h2>
-          {gift ? <div className="summary-gift"><span>KOOM HOME</span><strong>{money(gift)}</strong><p>Carte cadeau numérique</p></div> : <div className="summary-product"><img src={product.images[0]} alt={product.name}/><div><h3>{product.name}</h3><p>{product.detail}</p><span>Quantité : 1</span></div><strong>{money(total)}</strong></div>}
+          {gift ? <div className="summary-gift"><span>KOOM HOME</span><strong>{money(gift)}</strong><p>Carte cadeau numérique</p></div> : cart.items.length>0 ? <div className="checkout-cart-list">{cart.items.map(item=><div className="summary-product" key={`${item.slug}-${item.choice}`}><img src={item.image} alt={item.name}/><div><h3>{item.name}</h3><p>{item.choice}</p><div className="checkout-qty"><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity-1)}>−</button><span>{item.quantity}</span><button onClick={()=>cart.setQuantity(item.slug,item.choice,item.quantity+1)}>+</button></div></div><strong>{money(item.price*item.quantity)}</strong></div>)}</div> : <div className="summary-product"><img src={product.images[0]} alt={product.name}/><div><h3>{product.name}</h3><p>{product.detail}</p><span>Quantité : 1</span></div><strong>{money(total)}</strong></div>}
           <div className="summary-lines"><p><span>Sous-total</span><strong>{money(total)}</strong></p><p><span>Livraison</span><strong>{gift ? "Numérique" : total >= 100 ? "Offerte" : "4,95 €"}</strong></p></div>
           <div className="summary-total"><span>Total <i>TVA incluse</i></span><strong>{money(total)}</strong></div>
           <div className="summary-trust"><ShieldCheck/><p><strong>Achetez sereinement</strong><span>Paiement sécurisé · retours sous 30 jours</span></p></div>
