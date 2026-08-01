@@ -121,7 +121,7 @@ export default function Home() {
 
       <section className="intro section-pad">
         <p className="eyebrow dark">Pourquoi Koom Home</p>
-        <h2>Parce qu’on dort mieux<br />dans une chambre qu’on aime.</h2>
+        <h2>Parce qu’on dort mieux<span>dans une chambre qu’on aime.</span></h2>
         <p>
           Nous choisissons des motifs qui ont du caractère, des couleurs faciles à vivre et des textiles
           agréables dès la première nuit. Rien de compliqué : juste de belles pièces pour se sentir bien chez soi.
