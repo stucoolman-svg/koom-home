@@ -2,7 +2,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { getChatGPTUser } from "../../chatgpt-auth";
 import { catalog } from "../../catalog";
 import { getDb } from "../../../db";
-import { giftCards, orders, productSettings, promotions } from "../../../db/schema";
+import { giftCards, managedProducts, orders, productSettings, promotions } from "../../../db/schema";
 
 async function authorized() {
   return Boolean(await getChatGPTUser());
@@ -20,6 +20,8 @@ async function seedIfNeeded() {
       })),
     );
   }
+  const existingManaged = await db.select().from(managedProducts).limit(1);
+  if (!existingManaged.length) await db.insert(managedProducts).values(catalog.map((product,index)=>({slug:product.slug,name:product.name,category:product.category,detail:product.detail,description:`Une pièce Koom Home choisie pour sa matière, son confort et sa présence dans la maison.`,price:product.price,salePrice:product.salePrice??null,stock:18+index*3,sizes:JSON.stringify(product.sizes),images:JSON.stringify(product.images),visible:true})));
 
   const existingOrders = await db.select().from(orders).limit(1);
   if (!existingOrders.length) {
@@ -36,13 +38,14 @@ export async function GET() {
   if (!(await authorized())) return Response.json({ error: "Non autorisé" }, { status: 401 });
   await seedIfNeeded();
   const db = getDb();
-  const [orderRows, promotionRows, giftRows, settingRows] = await Promise.all([
+  const [orderRows, promotionRows, giftRows, settingRows, managedRows] = await Promise.all([
     db.select().from(orders).orderBy(desc(orders.createdAt)),
     db.select().from(promotions).orderBy(desc(promotions.createdAt)),
     db.select().from(giftCards).orderBy(desc(giftCards.createdAt)),
     db.select().from(productSettings),
+    db.select().from(managedProducts),
   ]);
-  return Response.json({ orders: orderRows, promotions: promotionRows, giftCards: giftRows, productSettings: settingRows });
+  return Response.json({ orders: orderRows, promotions: promotionRows, giftCards: giftRows, productSettings: settingRows, managedProducts: managedRows });
 }
 
 export async function POST(request: Request) {
@@ -75,6 +78,11 @@ export async function POST(request: Request) {
     }).returning();
     return Response.json(row, { status: 201 });
   }
+  if (body.entity === "managedProduct") {
+    const slug=String(body.slug||body.name).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    const [row]=await db.insert(managedProducts).values({slug,name:String(body.name),category:String(body.category),detail:String(body.detail||""),description:String(body.description||""),price:Number(body.price),salePrice:body.salePrice?Number(body.salePrice):null,stock:Number(body.stock||0),sizes:String(body.sizes||"[]"),images:String(body.images||"[]"),visible:true}).returning();
+    return Response.json(row,{status:201});
+  }
 
   return Response.json({ error: "Action inconnue" }, { status: 400 });
 }
@@ -101,6 +109,10 @@ export async function PATCH(request: Request) {
     }).where(eq(productSettings.slug, String(body.slug))).returning();
     return Response.json(row);
   }
+  if (body.entity === "managedProduct") {
+    const [row]=await db.update(managedProducts).set({name:String(body.name),category:String(body.category),detail:String(body.detail||""),description:String(body.description||""),price:Number(body.price),salePrice:body.salePrice?Number(body.salePrice):null,stock:Number(body.stock),sizes:String(body.sizes||"[]"),images:String(body.images||"[]"),visible:Boolean(body.visible),updatedAt:new Date().toISOString()}).where(eq(managedProducts.slug,String(body.slug))).returning();
+    return Response.json(row);
+  }
 
   if (body.entity === "promotion") {
     const [row] = await db.update(promotions).set({ active: Boolean(body.active) })
@@ -121,7 +133,8 @@ export async function DELETE(request: Request) {
   if (!(await authorized())) return Response.json({ error: "Non autorisé" }, { status: 401 });
   const url = new URL(request.url);
   const entity = url.searchParams.get("entity");
-  const id = Number(url.searchParams.get("id"));
+  const rawId=url.searchParams.get("id"); const id=Number(rawId);
+  if(entity==="managedProduct"&&rawId){await getDb().delete(managedProducts).where(eq(managedProducts.slug,rawId));return Response.json({ok:true});}
   if (entity !== "promotion" || !id) return Response.json({ error: "Requête invalide" }, { status: 400 });
   const db = getDb();
   await db.delete(promotions).where(and(eq(promotions.id, id)));

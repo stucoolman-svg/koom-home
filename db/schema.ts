@@ -43,3 +43,18 @@ export const productSettings = sqliteTable("product_settings", {
   priceOverride: real("price_override"),
   updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+
+export const managedProducts = sqliteTable("managed_products", {
+  slug: text("slug").primaryKey(),
+  name: text("name").notNull(),
+  category: text("category").notNull(),
+  detail: text("detail").notNull(),
+  description: text("description").notNull(),
+  price: real("price").notNull(),
+  salePrice: real("sale_price"),
+  stock: integer("stock").notNull().default(0),
+  sizes: text("sizes").notNull().default("[]"),
+  images: text("images").notNull().default("[]"),
+  visible: integer("visible", { mode: "boolean" }).notNull().default(true),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});

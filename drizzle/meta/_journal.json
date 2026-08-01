@@ -8,6 +8,13 @@
       "when": 1785234210698,
       "tag": "0000_daily_titania",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1785605905957,
+      "tag": "0001_lame_rawhide_kid",
+      "breakpoints": true
     }
   ]
 }
