@@ -34,9 +34,10 @@ export default function CollectionsPage() {
         <div className="header-actions"><Link href="/contact" className="contact-header-link">Nous contacter</Link><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button" aria-label="Rechercher"><Search size={19}/></button><button className="icon-button bag-button" aria-label="Panier"><ShoppingBag size={19}/><span>0</span></button></div>
       </header>
 
-      <section className="collection-hero">
-        <div><p className="eyebrow dark">Toute la collection</p><h1>Des pièces qui<br/><em>font du bien.</em></h1></div>
-        <div className="collection-hero-note"><span>12</span><p>produits choisis avec une idée simple : vous aider à aimer encore plus votre maison.</p></div>
+      <section className="collection-hero collection-hero-visual">
+        <img src="/koom-collection-products-v2.png" alt="La collection Koom Home assortie dans une chambre"/>
+        <div className="collection-hero-copy"><p className="eyebrow">La collection Koom Home</p><h1>Tout ce qui<br/><em>fait maison.</em></h1><p>Les vraies pièces Koom, réunies dans une même histoire de couleurs.</p></div>
+        <div className="collection-hero-note"><span>12</span><p>essentiels pensés pour s'accorder, de la chambre à la salle de bain.</p></div>
       </section>
 
       <button className="mobile-filter-trigger" onClick={() => setFiltersOpen(true)}><SlidersHorizontal size={16}/><span>Filtrer la collection</span><i>{filter === "Tout" ? "Toutes" : filter}</i></button>
