@@ -95,13 +95,15 @@ export default function AccountPage() {
 }
 
 function Overview({ setTab }: { setTab: (tab: string) => void }) {
+  const [giftBalance,setGiftBalance]=useState(0);
+  useEffect(()=>{fetch("/api/wallet?email=amelie@exemple.be").then(r=>r.json()).then(data=>setGiftBalance(Number(data.balance||0))).catch(()=>{});},[]);
   return (
     <>
       <AccountTitle eyebrow="Votre espace Koom" title={<>Votre maison,<br/><em>en un regard.</em></>} number="01" />
       <div className="account-stats">
         <article><span>03</span><p>Commandes</p><small>Historique complet</small></article>
         <article><span>04</span><p>Favoris</p><small>Pieces gardees</small></article>
-        <article><span>120</span><p>Points Koom</p><small>Fidelite</small></article>
+        <article className="gift-balance-stat" onClick={()=>setTab("cadeaux")}><span>{money(giftBalance)}</span><p>Solde cadeau</p><small>Ajouter ou utiliser un code</small></article>
       </div>
       <div className="account-summary-grid">
         <div className="account-block">
@@ -121,7 +123,7 @@ function Overview({ setTab }: { setTab: (tab: string) => void }) {
       <div className="account-actions">
         <button onClick={() => setTab("adresses")}><MapPin/> Adresse principale</button>
         <button onClick={() => setTab("paiement")}><CreditCard/> Moyen de paiement</button>
-        <button onClick={() => setTab("cadeaux")}><Gift/> Cartes cadeau</button>
+        <button onClick={() => setTab("cadeaux")}><Gift/> Utiliser un code cadeau</button>
       </div>
     </>
   );

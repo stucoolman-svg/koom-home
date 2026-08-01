@@ -21,7 +21,10 @@ async function seedIfNeeded() {
     );
   }
   const existingManaged = await db.select().from(managedProducts).limit(1);
-  if (!existingManaged.length) await db.insert(managedProducts).values(catalog.map((product,index)=>({slug:product.slug,name:product.name,category:product.category,detail:product.detail,description:`Une pièce Koom Home choisie pour sa matière, son confort et sa présence dans la maison.`,price:product.price,salePrice:product.salePrice??null,stock:18+index*3,sizes:JSON.stringify(product.sizes),images:JSON.stringify(product.images),visible:true})));
+  if (!existingManaged.length) {
+    const rows=catalog.map((product,index)=>({slug:product.slug,name:product.name,category:product.category,detail:product.detail,description:`Une pièce Koom Home choisie pour sa matière, son confort et sa présence dans la maison.`,price:product.price,salePrice:product.salePrice??null,stock:18+index*3,sizes:JSON.stringify(product.sizes),images:JSON.stringify(product.images),visible:true}));
+    for(let index=0;index<rows.length;index+=5) await db.insert(managedProducts).values(rows.slice(index,index+5)).onConflictDoNothing();
+  }
 
   const existingOrders = await db.select().from(orders).limit(1);
   if (!existingOrders.length) {

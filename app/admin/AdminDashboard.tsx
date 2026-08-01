@@ -37,11 +37,12 @@ export default function AdminDashboard({ adminName }: { adminName:string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState<"promotion"|"giftCard"|null>(null);
   const [toast, setToast] = useState("");
+  const [loadError,setLoadError]=useState("");
 
-  const load = () => fetch("/api/admin").then((r) => {
+  const load = () => { setLoadError(""); return fetch("/api/admin").then((r) => {
     if (!r.ok) throw new Error("Impossible de charger l’espace administrateur.");
     return r.json();
-  }).then(setData).catch((error) => setToast(error.message));
+  }).then(setData).catch((error) => setLoadError(error.message)); };
 
   useEffect(() => { load(); const id=window.setInterval(load,15000); return()=>window.clearInterval(id); }, []);
   useEffect(() => {
@@ -86,6 +87,7 @@ export default function AdminDashboard({ adminName }: { adminName:string }) {
     setToast("Message client copié.");
   };
 
+  if (!data&&loadError) return <div className="admin-load-error"><span>KOOM HOME</span><h1>Le tableau de bord n’a pas pu s’ouvrir.</h1><p>{loadError}</p><button onClick={load}>Réessayer maintenant</button></div>;
   if (!data) return <div className="admin-loading"><span>KOOM HOME</span><i/><p>Préparation de votre espace de travail…</p></div>;
 
   return (
