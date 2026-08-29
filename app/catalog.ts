@@ -57,7 +57,7 @@ export const catalog: Product[] = [
     detail: "Coton éponge · 70 × 140 cm",
     price: 9.95,
     sizes: ["Blanc", "Gris", "Pêche", "Camel", "Gris clair"],
-    images: ["/editorial-bain-v2.png", ...[2, 3, 4, 5].map((n) => `/editorial-products/serviette-de-bain-coton-eponge/0${n}.webp`)],
+    images: ["/editorial-bain-v2.png", ...[2, 3, 4, 5].map((n) => `/editorial-products/serviette-de-bain-coton-eponge/0${n}.webp`), "/editorial-products/serviette-de-bain-coton-eponge/06-blanc.png", "/editorial-products/serviette-de-bain-coton-eponge/07-gris.png", "/editorial-products/serviette-de-bain-coton-eponge/08-peche.png", "/editorial-products/serviette-de-bain-coton-eponge/09-camel.png", "/editorial-products/serviette-de-bain-coton-eponge/10-gris-clair.png", "/editorial-products/serviette-de-bain-coton-eponge/11-blanc-portant.png", "/editorial-products/serviette-de-bain-coton-eponge/12-peche-accrochee.png", "/editorial-products/serviette-de-bain-coton-eponge/13-camel-accrochee.png", "/editorial-products/serviette-de-bain-coton-eponge/14-gris-clair-accrochee.png", "/editorial-products/serviette-de-bain-coton-eponge/15-blanc-accrochee.png"],
   },
   {
     name: "Coussin rectangulaire losanges bleu",
@@ -160,7 +160,7 @@ export const catalog: Product[] = [
     price: 69.95,
     salePrice: 64.95,
     sizes: ["160 × 200 cm", "180 × 200 cm"],
-    images: ["/new-bedroom-products/jardin-discret/source-01.jpg", "/new-bedroom-products/jardin-discret/source-02.jpg"],
+    images: ["/new-bedroom-products/jardin-discret/editorial.png", "/new-bedroom-products/jardin-discret/source-01.jpg", "/new-bedroom-products/jardin-discret/source-02.jpg"],
   },
   {
     name: "Rose Céleste",

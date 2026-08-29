@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
+import { HeaderOverlays } from "../../components/HeaderOverlays";
 
 const gallery = [
   "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=92",
@@ -38,15 +39,17 @@ export default function ProductPage() {
   const [favorite, setFavorite] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState("matiere");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <main className="product-page">
       <header className="detail-header">
-        <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20} strokeWidth={1.4}/></button>
+        <button className="icon-button detail-menu" aria-label="Menu" onClick={() => setMenuOpen(true)}><Menu size={20} strokeWidth={1.4}/></button>
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
         <div className="header-actions">
-          <button className="icon-button" aria-label="Rechercher"><Search size={19} strokeWidth={1.4}/></button>
+          <button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}><Search size={19} strokeWidth={1.4}/></button>
           <button className="icon-button bag-button" aria-label="Panier" onClick={() => setCartOpen(true)}>
             <ShoppingBag size={19} strokeWidth={1.4}/><span>{cartOpen ? quantity : 0}</span>
           </button>
@@ -143,6 +146,7 @@ export default function ProductPage() {
         </div>
       </section>
 
+      <HeaderOverlays menuOpen={menuOpen} searchOpen={searchOpen} closeMenu={() => setMenuOpen(false)} closeSearch={() => setSearchOpen(false)}/>
       <footer className="detail-footer">
         <div className="footer-orbit" aria-hidden="true">K</div>
         <div><p>Votre maison,<br/><em>votre rythme.</em></p><Link href="/" className="brand footer-brand">KOOM <span>HOME</span></Link></div>

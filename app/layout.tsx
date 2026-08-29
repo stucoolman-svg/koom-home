@@ -3,6 +3,16 @@ import { headers } from "next/headers";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import FooterEdgeMotion from "./FooterEdgeMotion";
+import CookieConsent from "./components/CookieConsent";
+import LanguageSuggestion from "./components/LanguageSuggestion";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: "Koom Home", url: "https://www.koomhome.be", logo: "https://www.koomhome.be/favicon.svg", contactPoint: { "@type": "ContactPoint", contactType: "customer service", availableLanguage: ["French", "English", "Dutch"] } },
+    { "@type": "WebSite", name: "Koom Home", url: "https://www.koomhome.be", potentialAction: { "@type": "SearchAction", target: "https://www.koomhome.be/collections?q={search_term_string}", "query-input": "required name=search_term_string" } },
+  ],
+};
 
 const serif = Cormorant_Garamond({
   variable: "--font-serif",
@@ -28,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: base,
     title,
     description,
+    manifest: "/manifest.webmanifest",
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
     openGraph: {
       title,
@@ -48,8 +59,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr">
       <body className={`${serif.variable} ${sans.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <FooterEdgeMotion />
         {children}
+        <CookieConsent />
+        <LanguageSuggestion />
       </body>
     </html>
   );

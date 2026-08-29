@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 58" role="img" aria-labelledby="title">
+  <title>Bancontact</title>
+  <defs>
+    <linearGradient id="blue" x1="0" x2="1"><stop stop-color="#003f7d"/><stop offset="1" stop-color="#176db3"/></linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M7 7h97c21 0 38 12 47 30H7z"/>
+  <path fill="#ffd100" d="M47 37h98c-7 8-17 14-31 14H47z"/>
+  <text x="8" y="55" fill="#004b8d" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Bancontact</text>
+</svg>

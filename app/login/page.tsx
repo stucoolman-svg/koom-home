@@ -2,16 +2,21 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 
 export default function LoginPage() {
+  const searchParams = useSearchParams();
   const [mode, setMode] = useState<"login" | "create">("login");
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const email = String(new FormData(event.currentTarget).get("email") || "").trim().toLowerCase();
+    if (email) window.localStorage.setItem("koom-account-email", email);
     setSubmitted(true);
-    window.location.assign("/compte");
+    const returnTo = searchParams.get("return_to");
+    window.location.assign(returnTo && returnTo.startsWith("/") ? returnTo : "/compte");
   };
 
   return (
@@ -23,7 +28,7 @@ export default function LoginPage() {
 
       <section className="login-shell">
         <div className="login-art">
-          <img src="/editorial-products/housse-motif-harmonie-azur/02.webp" alt="Chambre Koom Home"/>
+          <img src="/koom-collection-real-products-v3.png" alt="Sélection de produits Koom Home dans une chambre"/>
           <div className="login-art-copy">
             <p className="eyebrow">Espace prive</p>
             <h1>Retrouvez vos douceurs.</h1>
@@ -47,11 +52,11 @@ export default function LoginPage() {
             {mode === "create" && (
               <label><span>Nom complet</span><input type="text" placeholder="Amelie Martin" autoComplete="name" required/></label>
             )}
-            <label><span>Adresse e-mail</span><div><Mail size={17}/><input type="email" placeholder="vous@exemple.be" autoComplete="email" required/></div></label>
+            <label><span>Adresse e-mail</span><div><Mail size={17}/><input name="email" type="email" placeholder="vous@exemple.be" autoComplete="email" required/></div></label>
             <label><span>Mot de passe</span><div><LockKeyhole size={17}/><input type={showPassword ? "text" : "password"} placeholder="Votre mot de passe" autoComplete={mode === "login" ? "current-password" : "new-password"} required/><button type="button" onClick={() => setShowPassword((value) => !value)} aria-label="Afficher le mot de passe"><Eye size={17}/></button></div></label>
             <div className="login-row">
               <label><input type="checkbox" defaultChecked/> <span>Rester connecte</span></label>
-              <a href="#">Mot de passe oublie ?</a>
+              <Link href="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
             </div>
             <button type="submit" className="login-submit">
               {mode === "login" ? "Entrer dans mon compte" : "Creer mon compte"} <ArrowRight size={17}/>

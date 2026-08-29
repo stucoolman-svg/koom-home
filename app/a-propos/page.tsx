@@ -1,15 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Menu, Search, ShoppingBag } from "lucide-react";
+import { HeaderOverlays } from "../components/HeaderOverlays";
 
 export default function AboutPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   return (
     <main className="about-page">
       <header className="detail-header">
-        <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20}/></button>
+        <button className="icon-button detail-menu" aria-label="Menu" onClick={() => setMenuOpen(true)}><Menu size={20}/></button>
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
-        <div className="header-actions"><Link href="/contact" className="contact-header-link">Nous contacter</Link><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button"><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
+        <div className="header-actions"><Link href="/contact" className="contact-header-link">Nous contacter</Link><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
       </header>
+      <HeaderOverlays menuOpen={menuOpen} searchOpen={searchOpen} closeMenu={() => setMenuOpen(false)} closeSearch={() => setSearchOpen(false)}/>
 
       <section className="about-hero">
         <div className="about-hero-image"><img src="/koom-hero-florale-v2.png" alt="La parure florale Koom Home dans une chambre lumineuse"/></div>

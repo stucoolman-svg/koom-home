@@ -58,3 +58,55 @@ export const managedProducts = sqliteTable("managed_products", {
   visible: integer("visible", { mode: "boolean" }).notNull().default(true),
   updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+
+export const coupons = sqliteTable("coupons", {
+  code: text("code").primaryKey(),
+  label: text("label").notNull(),
+  type: text("type").notNull().default("percent"),
+  value: real("value").notNull(),
+  minimumOrder: real("minimum_order").notNull().default(0),
+  usageLimit: integer("usage_limit"),
+  usageCount: integer("usage_count").notNull().default(0),
+  active: integer("active", { mode: "boolean" }).notNull().default(true),
+  startsAt: text("starts_at"),
+  endsAt: text("ends_at"),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const customers = sqliteTable("customers", {
+  email: text("email").primaryKey(),
+  name: text("name").notNull(),
+  points: integer("points").notNull().default(0),
+  banned: integer("banned", { mode: "boolean" }).notNull().default(false),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const reviews = sqliteTable("reviews", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  slug: text("slug").notNull(),
+  name: text("name").notNull(),
+  rating: integer("rating").notNull(),
+  body: text("body").notNull(),
+  media: text("media"),
+  orderId: text("order_id"),
+  email: text("email"),
+  verified: integer("verified", { mode: "boolean" }).notNull().default(false),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const returns = sqliteTable("returns", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  reference: text("reference").notNull().unique(),
+  orderId: text("order_id").notNull(),
+  customer: text("customer").notNull(),
+  email: text("email").notNull(),
+  product: text("product").notNull(),
+  total: real("total").notNull(),
+  reason: text("reason").notNull(),
+  status: text("status").notNull().default("En attente de dépôt"),
+  inspection: text("inspection").notNull().default("À contrôler"),
+  refundStatus: text("refund_status").notNull().default("En attente"),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});

@@ -40,3 +40,8 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/.sites-package-stage*/
+/tmp/
+/graphify-out/
+/*.tar.gz
+/*.log

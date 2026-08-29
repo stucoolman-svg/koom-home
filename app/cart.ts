@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 export type CartItem={slug:string;name:string;image:string;detail:string;choice:string;price:number;quantity:number};
 const key="koom-home-cart-v1";
 const read=():CartItem[]=>{if(typeof window==="undefined")return[];try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return[]}};
-const write=(items:CartItem[])=>{localStorage.setItem(key,JSON.stringify(items));window.dispatchEvent(new Event("koom-cart"));};
+const write=(items:CartItem[])=>{localStorage.setItem(key,JSON.stringify(items));if(items.length)localStorage.setItem("koom-cart-last-active",new Date().toISOString());else localStorage.removeItem("koom-cart-last-active");window.dispatchEvent(new Event("koom-cart"));};
 
 export function addCartItem(item:CartItem){const items=read();const existing=items.find(row=>row.slug===item.slug&&row.choice===item.choice);if(existing)existing.quantity+=item.quantity;else items.push(item);write(items);}
 export function setCartQuantity(slug:string,choice:string,quantity:number){const items=read().map(item=>item.slug===slug&&item.choice===choice?{...item,quantity}:item).filter(item=>item.quantity>0);write(items);}

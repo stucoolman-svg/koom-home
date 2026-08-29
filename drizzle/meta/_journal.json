@@ -15,6 +15,20 @@
       "when": 1785605905957,
       "tag": "0001_lame_rawhide_kid",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1785629389422,
+      "tag": "0002_parched_senator_kelly",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1785629710294,
+      "tag": "0003_colorful_susan_delgado",
+      "breakpoints": true
     }
   ]
 }

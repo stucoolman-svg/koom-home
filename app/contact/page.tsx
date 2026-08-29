@@ -3,19 +3,23 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Menu, Search, ShoppingBag } from "lucide-react";
+import { HeaderOverlays } from "../components/HeaderOverlays";
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
   const [message, setMessage] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <main className="contact-page">
       <header className="detail-header">
-        <button className="icon-button detail-menu" aria-label="Menu"><Menu size={20}/></button>
+        <button className="icon-button detail-menu" aria-label="Menu" onClick={() => setMenuOpen(true)}><Menu size={20}/></button>
         <Link href="/" className="detail-back"><ArrowLeft size={16}/> Retour à la maison</Link>
         <Link href="/" className="brand">KOOM <span>HOME</span></Link>
-        <div className="header-actions"><span className="contact-header-link active">Nous contacter</span><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button"><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
+        <div className="header-actions"><span className="contact-header-link active">Nous contacter</span><Link href="/carte-cadeau" className="gift-header-pill">Carte cadeau</Link><button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}><Search size={19}/></button><button className="icon-button bag-button"><ShoppingBag size={19}/><span>0</span></button></div>
       </header>
+      <HeaderOverlays menuOpen={menuOpen} searchOpen={searchOpen} closeMenu={() => setMenuOpen(false)} closeSearch={() => setSearchOpen(false)}/>
 
       <section className="contact-hero">
         <div className="contact-hero-copy"><p className="eyebrow">Un mot, une question</p><h1>Parlons de<br/><em>votre maison.</em></h1><p>Une équipe à taille humaine, installée à Bruxelles et attentive à chaque détail. Nous répondons sous 24 heures, du lundi au vendredi.</p></div>

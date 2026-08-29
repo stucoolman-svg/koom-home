@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { catalog, money } from "./catalog";
 import { addCartItem, useCart } from "./cart";
 import { motion, AnimatePresence } from "motion/react";
+import LanguagePicker from "./components/LanguagePicker";
 import {
   ArrowRight,
   ChevronDown,
   Heart,
+  LogOut,
   Menu,
   Minus,
   Plus,
@@ -24,7 +26,7 @@ const categories = [
   {
     title: "La chambre",
     eyebrow: "Votre meilleur endroit",
-    image: "/editorial-harmonie-azur-v2.png",
+    image: "/new-bedroom-products/brume-lilas/editorial.png",
   },
   {
     title: "Le bain",
@@ -41,10 +43,17 @@ const categories = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const [cartOpen, setCartOpen] = useState(false);
   const cart = useCart();
   const [favorites, setFavorites] = useState<number[]>([]);
+  const [accountEmail, setAccountEmail] = useState("");
   const [announcement, setAnnouncement] = useState("Livraison offerte dès 100 €");
+  const searchResults = useMemo(() => {
+    const term = searchTerm.trim().toLocaleLowerCase("fr-BE");
+    if (!term) return [];
+    return products.filter((product) => `${product.name} ${product.detail} ${product.category}`.toLocaleLowerCase("fr-BE").includes(term)).slice(0, 6);
+  }, [searchTerm]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,6 +62,12 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    const syncAccount = () => setAccountEmail(window.localStorage.getItem("koom-account-email") || "");
+    syncAccount();
+    window.addEventListener("koom-auth", syncAccount);
+    return () => window.removeEventListener("koom-auth", syncAccount);
   }, []);
 
   const addToCart = (name: string) => {
@@ -85,11 +100,12 @@ export default function Home() {
         </a>
         <div className="header-actions">
           <Link href="/contact" className="contact-header-link">Nous contacter</Link>
-          <button className="icon-button" aria-label="Rechercher" onClick={() => setSearchOpen(true)}>
+          <LanguagePicker />
+          <button className="icon-button" aria-label="Rechercher" onClick={() => { setSearchOpen(true); setSearchTerm(""); }}>
             <Search size={20} strokeWidth={1.45} />
           </button>
-          <Link href="/login" className="icon-button desktop-icon" aria-label="Connexion">
-            <UserRound size={20} strokeWidth={1.45} />
+          <Link href={accountEmail ? "/compte" : "/login"} className="header-profile" aria-label={accountEmail ? "Ouvrir mon compte" : "Se connecter"}>
+            <span>{accountEmail ? accountEmail.slice(0, 2).toUpperCase() : <UserRound size={15}/>}</span><b>{accountEmail ? accountEmail.split("@")[0] : "Se connecter"}<small>{accountEmail ? "Mon compte" : "Client Koom"}</small></b>
           </Link>
           <button className="icon-button bag-button" aria-label={`Panier, ${cart.count} articles`} onClick={() => setCartOpen(true)}>
             <ShoppingBag size={20} strokeWidth={1.45} />
@@ -192,13 +208,13 @@ export default function Home() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8 }}
         >
-          <p className="eyebrow dark">Harmonie Azur, en situation</p>
-          <h2>Une parure.<br /><em>Et la chambre respire.</em></h2>
+          <p className="eyebrow dark">Élégance Bleutée, en situation</p>
+          <h2>Une parure.<br /><em>Et la chambre s’éveille.</em></h2>
           <p>
-            Son bleu frais apaise au premier regard, ses lignes claires agrandissent l’espace.
-            Harmonie Azur ne décore pas simplement le lit : elle donne le ton à toute la pièce.
+            Son bleu doux pose une atmosphère calme, sans jamais surcharger la pièce.
+            Une parure pensée pour les chambres où chaque détail compte.
           </p>
-          <Link className="text-link" href="/produit/housse-motif-harmonie-azur">Voir Harmonie Azur <ArrowRight size={16} /></Link>
+          <Link className="text-link" href="/produit/housse-motif-elegance-bleutee">Voir Élégance Bleutée <ArrowRight size={16} /></Link>
         </motion.div>
       </section>
 
@@ -243,7 +259,7 @@ export default function Home() {
               <input id="email" type="email" placeholder="Votre adresse e-mail" required />
               <button type="submit" aria-label="S’inscrire à la newsletter"><ArrowRight size={19} /></button>
             </form>
-            <p className="privacy">En vous inscrivant, vous acceptez notre politique de confidentialité.</p>
+            <p className="privacy">En vous inscrivant, vous acceptez notre <Link href="/informations/confidentialite">politique de confidentialité</Link>.</p>
           </div>
         </section>
 
@@ -253,11 +269,11 @@ export default function Home() {
         <a href="#" className="brand footer-brand">KOOM <span>HOME</span></a>
         <div className="footer-grid">
           <div><h4>Collections</h4><Link href="/collections?categorie=Chambre">Chambre</Link><Link href="/collections?categorie=Salle%20de%20bain">Bain</Link><Link href="/collections?categorie=Salon">Salon</Link><a href="#nouveautes">Nouveautés</a></div>
-          <div><h4>Aide</h4><a href="#">Livraison & retours</a><a href="#">Guide des tailles</a><a href="#">Entretien</a><a href="#">Nous contacter</a></div>
+          <div><h4>Aide</h4><Link href="/informations/livraison-retours">Livraison & retours</Link><a href="#">Guide des tailles</a><a href="#">Entretien</a><Link href="/contact">Nous contacter</Link></div>
           <div><h4>À propos</h4><Link href="/a-propos">Notre histoire</Link><a href="#">Nos matières</a><a href="#">Journal</a><Link href="/contact">Nous contacter</Link></div>
           <div><h4>Nous suivre</h4><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">TikTok</a></div>
         </div>
-        <div className="footer-bottom"><span>© 2026 Koom Home</span><span>Conditions · Confidentialité · Cookies</span><span>Belgique / EUR</span></div>
+        <div className="footer-bottom"><span>© 2026 Koom Home</span><span><Link href="/informations/conditions-generales">Conditions</Link> · <Link href="/informations/confidentialite">Confidentialité</Link> · <Link href="/informations/cookies">Cookies</Link> · <Link href="/informations/mentions-legales">Mentions</Link></span><span>Belgique / EUR</span></div>
         </footer>
       </div>
 
@@ -277,16 +293,17 @@ export default function Home() {
             <Link href="/collections?categorie=Salon" onClick={() => setMenuOpen(false)}>Salon</Link>
             <Link href="/carte-cadeau" onClick={() => setMenuOpen(false)}>Carte cadeau</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)}>Nous contacter</Link>
-            <Link href="/login" className="drawer-account" onClick={() => setMenuOpen(false)}><UserRound size={18}/> Mon compte <ArrowRight size={16}/></Link>
+            {accountEmail ? <section className="drawer-account drawer-account--connected"><span>{accountEmail.slice(0,2).toUpperCase()}</span><div><small>Connecté en tant que</small><strong>{accountEmail.split("@")[0]}</strong><Link href="/compte" onClick={() => setMenuOpen(false)}>Voir mon compte <ArrowRight size={15}/></Link></div><button onClick={() => { window.localStorage.removeItem("koom-account-email"); window.dispatchEvent(new Event("koom-auth")); setMenuOpen(false); window.location.assign("/"); }} aria-label="Se déconnecter"><LogOut size={17}/></button></section> : <Link href="/login" className="drawer-login" onClick={() => setMenuOpen(false)}><UserRound size={18}/> Se connecter <ArrowRight size={16}/></Link>}
             <div className="drawer-foot">Koom Home · Bruxelles</div>
           </motion.aside>
         )}
         {searchOpen && (
-          <motion.div className="search-panel" initial={{ y: "-100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }}>
+          <motion.div className="search-panel" initial={{ y: "-100%", opacity: .5 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-100%", opacity: .5 }}>
             <button className="close" onClick={() => setSearchOpen(false)} aria-label="Fermer"><X /></button>
-            <p className="eyebrow dark">Que recherchez-vous ?</p>
-            <div className="search-line"><input autoFocus placeholder="Lin, housse, serviette…" /><Search size={28} strokeWidth={1.2} /></div>
-            <p className="search-suggestions">Recherches populaires : <span>parure</span> <span>lin lavé</span> <span>plaid</span></p>
+            <div className="search-panel-heading"><p className="eyebrow dark">Recherche Koom Home</p><span>Collection & idées maison</span></div>
+            <div className="search-line"><Search size={24} strokeWidth={1.35}/><input autoFocus value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Housse, serviette, coussin…" /><button type="button" onClick={() => setSearchTerm("")} aria-label="Effacer la recherche">{searchTerm && <X size={18}/>}</button></div>
+            {!searchTerm && <div className="search-empty"><p>Recherches populaires</p><div>{["Parure", "Serviette", "Coussin", "Chambre enfant"].map(term => <button type="button" key={term} onClick={() => setSearchTerm(term)}>{term}</button>)}</div><small>Écrivez quelques lettres : les pièces apparaissent instantanément.</small></div>}
+            {searchTerm && <div className="search-results" aria-live="polite"><div className="search-results-head"><p>{searchResults.length ? `${searchResults.length} pièce${searchResults.length > 1 ? "s" : ""} trouvée${searchResults.length > 1 ? "s" : ""}` : "Aucune pièce trouvée"}</p><Link href={`/collections?q=${encodeURIComponent(searchTerm)}`} onClick={() => setSearchOpen(false)}>Voir tout <ArrowRight size={14}/></Link></div>{searchResults.length ? <div className="search-result-list">{searchResults.map(product => <Link href={`/produit/${product.slug}`} onClick={() => setSearchOpen(false)} key={product.slug}><img src={product.images[0]} alt=""/><span><small>{product.category}</small><strong>{product.name}</strong><em>{product.detail}</em></span><b>{money(product.salePrice ?? product.price)}</b><ArrowRight size={15}/></Link>)}</div> : <div className="search-no-results"><span>KOOM</span><p>Essayez un autre mot, comme « housse », « bain » ou « coussin ».</p></div>}</div>}
           </motion.div>
         )}
         {cartOpen && (
